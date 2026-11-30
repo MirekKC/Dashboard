@@ -1035,3 +1035,20 @@ tr:hover{
     max-width:100%;
     box-sizing:border-box;
 }
+
+.settings-top{
+    display:flex;
+    justify-content:center;
+}
+
+.settings-bottom{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+}
+
+@media(max-width:900px){
+    .settings-bottom{
+        grid-template-columns:1fr;
+    }
+}
