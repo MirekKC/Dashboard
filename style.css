@@ -1000,5 +1000,16 @@ tr:hover{
     display:flex;
     justify-content:center;
     gap:12px;
-    margin-top:20px;
+    margin-top:24px;
+    margin-bottom:24px;
+}
+
+#last-backup{
+    margin-bottom:12px;
+}
+
+.settings-panel{
+    max-width:1000px;
+    margin-left:auto;
+    margin-right:auto;
 }
