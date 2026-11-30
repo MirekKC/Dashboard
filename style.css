@@ -1024,3 +1024,7 @@ tr:hover{
     max-width:100%;
     box-sizing:border-box;
 }
+
+.settings-layout{
+    border:10px solid red;
+}
