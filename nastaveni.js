@@ -261,6 +261,12 @@ link.download =
     );
 }
 
+.backup-info{
+    margin-top:20px;
+    text-align:center;
+    color:#cfd8dc;
+}
+
 // ======================================================
 // OTEVŘENÍ IMPORTU
 // ======================================================
@@ -384,6 +390,16 @@ if(importFile){
         }
     );
 }
+
+document.querySelector(".btn-export")
+    .addEventListener("click", () => {
+        console.log("EXPORT");
+    });
+
+document.querySelector(".btn-import")
+    .addEventListener("click", () => {
+        console.log("IMPORT");
+    });
 
 // ======================================================
 // PRVNÍ NAČTENÍ
