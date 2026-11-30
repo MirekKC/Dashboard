@@ -964,5 +964,41 @@ tr:hover{
 .delete-photo:hover{
     color:var(--danger);
 }
+/* Tlaèítka na export a import dat */
+.backup-actions{
+    display:flex;
+    gap:12px;
+    margin:16px 0;
+}
 
+.btn-export,
+.btn-import{
+    border:none;
+    border-radius:10px;
+    padding:10px 18px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-export{
+    background:#10b981;
+    color:white;
+}
+
+.btn-export:hover{
+    background:#059669;
+    transform:translateY(-2px);
+}
+
+.btn-import{
+    background:#3b82f6;
+    color:white;
+}
+
+.btn-import:hover{
+    background:#2563eb;
+    transform:translateY(-2px);
+}
 
