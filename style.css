@@ -1012,3 +1012,9 @@ tr:hover{
     margin-left:auto;
     margin-right:auto;
 }
+
+.settings-layout{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
