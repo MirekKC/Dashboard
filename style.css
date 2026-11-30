@@ -1018,3 +1018,9 @@ tr:hover{
     flex-direction:column;
     gap:24px;
 }
+
+.settings-layout .panel{
+    width:800px;
+    max-width:100%;
+    box-sizing:border-box;
+}
