@@ -1002,7 +1002,7 @@ tr:hover{
 .backup-buttons{
     display:flex;
     justify-content:center;
-    gap:12px;
+    gap:24px;
     margin-top:24px;
     margin-bottom:24px;
 }
@@ -1042,13 +1042,33 @@ tr:hover{
 }
 
 .settings-bottom{
-    display:grid;
-    grid-template-columns:1fr 1fr;
+    display:flex;
+    justify-content:center;
     gap:24px;
+    flex-wrap:wrap;
+}
+
+.settings-bottom .panel{
+    width:500px;
+    max-width:100%;
 }
 
 @media(max-width:900px){
     .settings-bottom{
         grid-template-columns:1fr;
     }
+}
+
+.info-panel{
+    width:500px;
+    max-width:100%;
+}
+
+.info-panel p{
+    margin:16px 0;
+    line-height:1.6;
+}
+
+.info-panel strong{
+    font-size:1.05rem;
 }
