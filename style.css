@@ -1015,6 +1015,7 @@ tr:hover{
 .settings-panel{
     margin-left:auto;
     margin-right:auto;
+    text-align:left;
     width:100%;
 }
 
