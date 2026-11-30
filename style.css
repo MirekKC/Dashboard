@@ -1038,6 +1038,7 @@ tr:hover{
 
 .settings-top{
     display:flex;
+    max-width:1100px;
     justify-content:center;
 }
 
@@ -1046,7 +1047,10 @@ tr:hover{
     justify-content:center;
     gap:24px;
     flex-wrap:wrap;
+    max-width:1100px;
+    margin:0 auto;
 }
+
 
 .settings-bottom .panel{
     width:500px;
