@@ -1002,7 +1002,7 @@ tr:hover{
 .backup-buttons{
     display:flex;
     justify-content:center;
-    gap:24px;
+    gap:34px;
     margin-top:24px;
     margin-bottom:24px;
 }
