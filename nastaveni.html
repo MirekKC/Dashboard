@@ -102,22 +102,7 @@
                     <button class="btn-import">
                         📥 Import dat
                     </button>
-                </div>
-                
-
-                <div class="settings-actions">
-
-                    <button id="export-data">
-
-                        Export dat
-
-                    </button>
-
-                    <button id="import-data">
-
-                        Import dat
-
-                    </button>
+                </div>            
 
                     <input
                         type="file"
@@ -128,12 +113,14 @@
                 </div>
 
                 <p id="last-backup">
-
                     Poslední export:
                     Neznámý
-
                 </p>
-
+                
+                <p id="last-import">
+                    Poslední import:
+                    Neznámý
+                </p>
             </div>
 
             <div class="panel">
@@ -216,6 +203,50 @@
             </div>
 
         </div>
+
+<div
+    id="import-modal"
+    class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2>
+            Import zálohy
+        </h2>
+
+        <p>
+
+            Import přepíše všechna aktuální data.
+
+        </p>
+
+        <p>
+
+            Opravdu chcete pokračovat?
+
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                id="cancel-import">
+
+                Zrušit
+
+            </button>
+
+            <button
+                id="confirm-import">
+
+                Importovat
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
     </main>
 

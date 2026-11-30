@@ -47,10 +47,31 @@ const importFile =
     document.getElementById(
         "import-file"
     );
+let pendingImportData =
+    null;
 
 const lastBackup =
     document.getElementById(
         "last-backup"
+    );
+const lastImport =
+    document.getElementById(
+        "last-import"
+    );
+    
+const importModal =
+    document.getElementById(
+        "import-modal"
+    );
+
+const cancelImport =
+    document.getElementById(
+        "cancel-import"
+    );
+
+const confirmImport =
+    document.getElementById(
+        "confirm-import"
     );
 
 // ======================================================
@@ -114,7 +135,7 @@ function aktualizujStatistiky(){
 }
 
 // ======================================================
-// POSLEDNÍ EXPORT
+// POSLEDNÍ EXPORT A IMPORT
 // ======================================================
 
 function zobrazPosledniExport(){
@@ -135,6 +156,22 @@ function zobrazPosledniExport(){
             .toLocaleString(
                 "cs-CZ"
             );
+}
+
+function zobrazPosledniImport(){
+
+    const datum =
+        localStorage.getItem(
+            "lastImport"
+        );
+
+    if(!datum){
+        return;
+    }
+
+    lastImport.textContent =
+        "Poslední import: " +
+        datum;
 }
 
 // ======================================================
@@ -240,6 +277,62 @@ if(importButton){
     );
 }
 
+if(cancelImport){
+
+    cancelImport.addEventListener(
+        "click",
+        function(){
+
+            importModal.classList.add(
+                "hidden"
+            );
+
+            pendingImportData =
+                null;
+
+        }
+    );
+}
+
+if(confirmImport){
+
+    confirmImport.addEventListener(
+        "click",
+        function(){
+
+            if(!pendingImportData){
+                return;
+            }
+
+            localStorage.setItem(
+                "assets",
+                JSON.stringify(
+                    pendingImportData
+                )
+            );
+
+            localStorage.setItem(
+                "lastImport",
+                new Date()
+                    .toLocaleString(
+                        "cs-CZ"
+                    )
+            );
+
+            importModal.classList.add(
+                "hidden"
+            );
+
+            alert(
+                "Import byl úspěšně dokončen."
+            );
+
+            location.reload();
+
+        }
+    );
+}
+
 // ======================================================
 // IMPORT
 // ======================================================
@@ -265,40 +358,15 @@ if(importFile){
 
                     try{
 
-                        const importedData =
+                        pendingImportData =
                             JSON.parse(
-                                e.target.result
+                            e.target.result
                             );
 
-            const potvrzeni =
-                confirm(
-
-                    "Import přepíše veškerá aktuální data.\n\n" +
-
-                    "Pokračovat?"
-
-                );
-
-            if(!potvrzeni){
-
-                return;
-
-            }
-
-                        localStorage.setItem(
-                            "assets",
-                            JSON.stringify(
-                                importedData
-                            )
-                        );
-
-                        alert(
-                            "Import byl úspěšně dokončen."
-                        );
-
-                        location.reload();
-
-                    }
+                        importModal.classList.remove(
+                            "hidden"
+                            );           
+                        }
                     catch{
 
                         alert(
@@ -324,3 +392,5 @@ if(importFile){
 aktualizujStatistiky();
 
 zobrazPosledniExport();
+
+zobrazPosledniImport();
