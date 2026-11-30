@@ -199,6 +199,10 @@ body{
     border-radius:16px;
     padding:20px;
     position:relative;
+    
+    width:100%;
+    box-sizing:border-box;
+    outline:3px solid yellow;
 }
 
 .panel h2{
