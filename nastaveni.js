@@ -261,12 +261,6 @@ link.download =
     );
 }
 
-.backup-info{
-    margin-top:20px;
-    text-align:center;
-    color:#cfd8dc;
-}
-
 // ======================================================
 // OTEVŘENÍ IMPORTU
 // ======================================================

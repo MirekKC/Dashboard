@@ -1008,6 +1008,12 @@ tr:hover{
     margin-bottom:24px;
 }
 
+.backup-info{
+    margin-top:20px;
+    text-align:center;
+    color:#cfd8dc;
+}
+
 #last-backup{
     margin-bottom:12px;
 }
