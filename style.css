@@ -177,6 +177,22 @@ body{
     font-weight:600;
 }
 
+/* Vyhledávání v Majetku */
+.asset-search{
+    width:400px;
+    max-width:100%;
+    margin:24px auto 32px;
+    display:block;
+}
+
+#search-assets{
+    width:100%;
+    padding:12px 16px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:white;
+}
 
 /* Rozložení */
 
