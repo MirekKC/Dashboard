@@ -194,6 +194,17 @@ body{
     color:white;
 }
 
+.assets-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.search-input{
+    width:280px;
+}
+
+
 /* Rozložení */
 
 .grid{
