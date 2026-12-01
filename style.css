@@ -1038,6 +1038,13 @@ tr:hover{
     color:#cfd8dc;
 }
 
+.warning{
+    text-align:center;
+    color:#ffb84d;
+    font-weight:600;
+    margin:20px 0;
+}
+
 #last-backup{
     margin-bottom:12px;
 }
