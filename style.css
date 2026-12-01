@@ -186,12 +186,13 @@ body{
 }
 
 #search-assets{
-    width:100%;
-    padding:12px 16px;
-    border-radius:10px;
+    height:56px;
+    padding:0 16px;
+    border-radius:12px;
     border:1px solid var(--border);
     background:var(--card);
     color:white;
+    box-sizing:border-box;
 }
 
 .assets-header{
