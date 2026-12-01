@@ -534,27 +534,66 @@ if(cancelDelete){
 if(confirmDelete){
 
     confirmDelete.addEventListener(
+
         "click",
+
         function(){
 
-            const novySeznam =
-                assets.filter(
-                    asset =>
-                        asset.id !== item.id
-                );
+            let deletedAssets =
 
-            localStorage.setItem(
-                "assets",
-                JSON.stringify(
-                    novySeznam
-                )
-            );
+                JSON.parse(
 
-            window.location.href =
-                "majetek.html";
+            localStorage.getItem(
 
-        }
-    );
+                "deletedAssets"
+
+ )
+
+ ) || [];
+
+    deletedAssets.push(item);
+
+    localStorage.setItem(
+
+        "deletedAssets",
+
+    JSON.stringify(
+
+    deletedAssets
+
+ )
+
+ );
+
+ const novySeznam =
+
+    assets.filter(
+
+    asset =>
+
+    asset.id !== item.id
+
+ );
+
+    localStorage.setItem(
+
+        "assets",
+
+    JSON.stringify(
+
+    novySeznam
+
+ )
+
+ );
+
+        window.location.href =
+
+            "majetek.html";
+
+ }
+
+ );
 
 }
 
