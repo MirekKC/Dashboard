@@ -1009,10 +1009,12 @@ tr:hover{
 /* Tlaèítka na potvrzení èi zrušení importu */
 .btn-confirm{
     background:#10b981;
+    color:white;
 }
 
 .btn-cancel{
     background:#dc2626;
+    color:white;
 }
 
 .modal-actions button{
