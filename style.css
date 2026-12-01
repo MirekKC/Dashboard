@@ -506,6 +506,14 @@ tr:hover{
     font-size:14px;
 }
 
+.modal-actions{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    margin-top:24px;
+}
+
+
 .icon-button{
     position:absolute;
     top:25px;
@@ -997,6 +1005,23 @@ tr:hover{
 .btn-import:hover{
     background:#2563eb;
     transform:translateY(-2px);
+}
+/* Tlaèítka na potvrzení èi zrušení importu */
+.btn-confirm{
+    background:#10b981;
+}
+
+.btn-cancel{
+    background:#dc2626;
+}
+
+.modal-actions button{
+    min-width:140px;
+    padding:12px 20px;
+    border-radius:10px;
+    border:none;
+    font-weight:600;
+    cursor:pointer;
 }
 
 .backup-buttons{
