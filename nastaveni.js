@@ -384,17 +384,6 @@ if(importFile){
         }
     );
 }
-
-document.querySelector(".btn-export")
-    .addEventListener("click", () => {
-        console.log("EXPORT");
-    });
-
-document.querySelector(".btn-import")
-    .addEventListener("click", () => {
-        console.log("IMPORT");
-    });
-
 // ======================================================
 // PRVNÍ NAČTENÍ
 // ======================================================
