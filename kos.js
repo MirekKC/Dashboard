@@ -1,33 +1,33 @@
-const trashList =
-    document.getElementById(
-        "trash-list"
-    );
-
-const deletedAssets =
+Ôªøconst deletedAssets =
     JSON.parse(
-        localStorage.getItem(
-            "deletedAssets"
-        )
+        localStorage.getItem("deletedAssets")
     ) || [];
+
+const trashList =
+    document.getElementById("trash-list");
 
 if(deletedAssets.length === 0){
 
-    trashList.innerHTML =
-        "<p>Koö je pr·zdn˝.</p>";
+    trashList.innerHTML = `
+        <p>Ko≈° je pr√°zdn√Ω.</p>
+    `;
 
 }else{
 
-    deletedAssets.forEach(
-        item => {
+    deletedAssets.forEach(asset => {
 
-            trashList.innerHTML += `
-                <div>
-                    <h3>${item.name}</h3>
-                    <p>${item.category}</p>
-                </div>
-            `;
+        const card =
+            document.createElement("div");
 
-        }
-    );
+        card.className = "asset-card";
 
-}// JavaScript Document
+        card.innerHTML = `
+            <h3>${asset.name}</h3>
+            <p>${asset.category}</p>
+        `;
+
+        trashList.appendChild(card);
+
+    });
+
+}
