@@ -74,6 +74,7 @@ body{
 }
 
 .menu-divider{
+    width:80%;
     height:1px;
     background:#34415f;
     margin:20px 18px;
