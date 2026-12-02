@@ -73,6 +73,12 @@ body{
     color:white;
 }
 
+.menu-divider{
+    height:1px;
+    background:#34415f;
+    margin:20px 18px;
+}
+
 .content{
     width:80%;
 
