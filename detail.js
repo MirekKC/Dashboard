@@ -16,12 +16,8 @@ const id =
 // NAČTENÍ MAJETKU
 // ======================================================
 
-const assets =
-    JSON.parse(
-        localStorage.getItem(
-            "assets"
-        )
-    ) || [];
+const deletedAssets =
+    JSON.parse(localStorage.getItem("deletedAssets")) || [];
 
 // ======================================================
 // HLEDÁNÍ POLOŽKY
@@ -533,68 +529,29 @@ if(cancelDelete){
 
 if(confirmDelete){
 
-    confirmDelete.addEventListener(
+    confirmDelete.addEventListener("click",function(){
 
-        "click",
+            deletedAssets.push({
+    ...item,
+    deletedAt: new Date().toISOString()
+});
 
-        function(){
-
-            let deletedAssets =
-
-                JSON.parse(
-
-            localStorage.getItem(
-
-                "deletedAssets"
-
- )
-
- ) || [];
-
-    deletedAssets.push(item);
-
-    localStorage.setItem(
-
-        "deletedAssets",
-
-    JSON.stringify(
-
-    deletedAssets
-
- )
-
- );
+localStorage.setItem(
+    "deletedAssets",
+    JSON.stringify(deletedAssets)
+);
 
  const novySeznam =
 
-    assets.filter(
-
-    asset =>
-
-    asset.id !== item.id
-
- );
+    assets.filter(asset => asset.id !== item.id);
 
     localStorage.setItem(
-
         "assets",
+    JSON.stringify(novySeznam)
+    );
 
-    JSON.stringify(
-
-    novySeznam
-
- )
-
- );
-
-        window.location.href =
-
-            "majetek.html";
-
- }
-
- );
-
+        window.location.href ="majetek.html";
+ });
 }
 
 function showSaveToast() {
