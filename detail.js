@@ -16,6 +16,9 @@ const id =
 // NAČTENÍ MAJETKU
 // ======================================================
 
+const assets =
+    JSON.parse(localStorage.getItem("assets")) || [];
+
 const deletedAssets =
     JSON.parse(localStorage.getItem("deletedAssets")) || [];
 
