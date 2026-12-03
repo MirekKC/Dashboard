@@ -854,3 +854,28 @@ item.photos.forEach(photo => {
             </p>`;
     }
 }
+// ======================================================
+// Automatické zálohy
+// ======================================================
+function createAutoBackup(){
+
+    const backup = {
+
+        createdAt: new Date().toISOString(),
+
+        assets: JSON.parse(
+            localStorage.getItem("assets")
+        ) || [],
+
+        deletedAssets: JSON.parse(
+            localStorage.getItem("deletedAssets")
+        ) || []
+
+    };
+
+    localStorage.setItem(
+        "autoBackup",
+        JSON.stringify(backup)
+    );
+
+}
