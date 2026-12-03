@@ -1153,7 +1153,6 @@ tr:hover{
 }
 /* Koš - tlaèítko Obnovit */
 .restore-btn{
-    margin-top:12px;
     padding:10px 18px;
     border:none;
     border-radius:10px;
@@ -1187,4 +1186,7 @@ tr:hover{
     gap:10px;
     justify-content:center;
     margin-top:12px;
+}
+.trash-actions button{
+    min-width:140px;
 }
