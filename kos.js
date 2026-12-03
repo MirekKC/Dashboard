@@ -70,6 +70,15 @@ if(deletedAssets.length === 0){
         
         deleteButton.addEventListener("click", () => {
 
+        if(
+            !confirm(
+                "Opravdu chcete položku trvale smazat?"
+            )
+        ){
+            return;
+        }
+
+
         const updatedDeletedAssets =
             deletedAssets.filter(
                 item => item.id !== asset.id
