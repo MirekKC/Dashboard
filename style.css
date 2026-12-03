@@ -1146,3 +1146,23 @@ tr:hover{
 .info-panel strong{
     font-size:1.05rem;
 }
+/* Koš - velikost bubliny */
+#trash-list{
+    max-width:800px;
+    margin:0 auto;
+}
+/* Koš - tlaèítko Obnovit */
+.restore-btn{
+    margin-top:12px;
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    background:var(--primary);
+    color:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.restore-btn:hover{
+    opacity:0.9;
+}

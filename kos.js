@@ -23,13 +23,24 @@ if(deletedAssets.length === 0){
             <p>${asset.category}</p>
             <p>${asset.price} ${asset.currency}</p>
 
+        <div class="trash-actions">
+
             <button class="restore-btn">
                 Obnovit
             </button>
+
+            <button class="delete-permanently-btn">
+                Smazat trvale
+            </button>
+
+        </div>
         `;
 
         const restoreButton =
             card.querySelector(".restore-btn");
+        
+        const deleteButton =
+            card.querySelector(".delete-permanently-btn");
 
         restoreButton.addEventListener("click", () => {
 
@@ -56,6 +67,22 @@ if(deletedAssets.length === 0){
             location.reload();
 
         });
+        
+        deleteButton.addEventListener("click", () => {
+
+        const updatedDeletedAssets =
+            deletedAssets.filter(
+                item => item.id !== asset.id
+            );
+
+            localStorage.setItem(
+                "deletedAssets",
+                JSON.stringify(updatedDeletedAssets)
+            );
+
+    location.reload();
+
+});
 
         trashList.appendChild(card);
 
