@@ -4,6 +4,21 @@
 const trashList =
     document.getElementById("trash-list");
 
+const deleteModal =
+    document.getElementById("delete-modal");
+
+const deleteItemName =
+    document.getElementById("delete-item-name");
+
+const cancelDelete =
+    document.getElementById("cancel-delete");
+
+const confirmDelete =
+    document.getElementById("confirm-delete");
+
+let assetToDelete = null;
+
+
 if(deletedAssets.length === 0){
 
     trashList.innerHTML =
@@ -70,31 +85,59 @@ if(deletedAssets.length === 0){
         
         deleteButton.addEventListener("click", () => {
 
-        if(
-            !confirm(
-                "Opravdu chcete položku trvale smazat?"
-            )
-        ){
-            return;
-        }
+    assetToDelete = asset;
 
+    deleteItemName.textContent =
+        asset.name;
 
-        const updatedDeletedAssets =
-            deletedAssets.filter(
-                item => item.id !== asset.id
+    deleteModal.classList.remove(
+        "hidden"
+    );
+});
+        trashList.appendChild(card);
+    });
+}
+
+if(cancelDelete){
+
+    cancelDelete.addEventListener(
+        "click",
+        function(){
+
+            deleteModal.classList.add(
+                "hidden"
             );
+
+            assetToDelete = null;
+
+        }
+    );
+
+}
+
+if(confirmDelete){
+
+    confirmDelete.addEventListener(
+        "click",
+        function(){
+
+            if(!assetToDelete){
+                return;
+            }
+
+            const updatedDeletedAssets =
+                deletedAssets.filter(
+                    item => item.id !== assetToDelete.id
+                );
 
             localStorage.setItem(
                 "deletedAssets",
                 JSON.stringify(updatedDeletedAssets)
             );
 
-    location.reload();
+            location.reload();
 
-});
-
-        trashList.appendChild(card);
-
-    });
+        }
+    );
 
 }
