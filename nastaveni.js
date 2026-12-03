@@ -384,6 +384,44 @@ if(importFile){
         }
     );
 }
+
+// ======================================================
+// AUTOMATICKÁ ZÁLOHA
+// ======================================================
+const autoBackup =
+    JSON.parse(
+        localStorage.getItem("autoBackup")
+    );
+    
+const lastAutoBackup =
+    document.getElementById(
+        "last-auto-backup"
+    );
+
+if(lastAutoBackup){
+
+    if(
+        autoBackup &&
+        autoBackup.createdAt
+    ){
+
+        lastAutoBackup.textContent =
+            "Poslední automatická záloha: " +
+            new Date(
+                autoBackup.createdAt
+            ).toLocaleString("cs-CZ");
+
+    }else{
+
+        lastAutoBackup.textContent =
+            "Poslední automatická záloha: žádná";
+
+    }
+
+}
+
+
+
 // ======================================================
 // PRVNÍ NAČTENÍ
 // ======================================================
