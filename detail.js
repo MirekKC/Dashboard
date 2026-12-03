@@ -858,7 +858,7 @@ item.photos.forEach(photo => {
 // Automatické zálohy
 // ======================================================
 function createAutoBackup(){
-
+console.log("AUTO BACKUP");
     const backup = {
 
         createdAt: new Date().toISOString(),
