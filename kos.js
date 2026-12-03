@@ -41,6 +41,15 @@ if(deletedAssets.length === 0){
             <h3>${asset.name}</h3>
             <p>${asset.category}</p>
             <p>${asset.price} ${asset.currency}</p>
+            
+            <p class="deleted-date">
+                Smazáno: ${
+                    asset.deletedAt
+                        ? new Date(asset.deletedAt)
+                            .toLocaleString("cs-CZ")
+                        : "Neznámé"
+                }
+            </p>
 
         <div class="trash-actions">
 
@@ -72,6 +81,8 @@ if(deletedAssets.length === 0){
                 "assets",
                 JSON.stringify(assets)
             );
+            
+createAutoBackup();
 
             const updatedDeletedAssets =
                 deletedAssets.filter(

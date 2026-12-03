@@ -533,7 +533,7 @@ if(cancelDelete){
 if(confirmDelete){
 
     confirmDelete.addEventListener("click",function(){
-
+createAutoBackup();
             deletedAssets.push({
     ...item,
     deletedAt: new Date().toISOString()
