@@ -1146,12 +1146,26 @@ tr:hover{
 .info-panel strong{
     font-size:1.05rem;
 }
-
-
+/* Oddìlovaè záloh */
 .backup-divider{
     height:1px;
     background:#34415f;
     margin:20px 0;
+}
+/* Tlaèítko obnovení automatické zálohy */
+.restore-backup-btn{
+    margin-top:12px;
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    background:#f39c12;
+    color:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.restore-backup-btn:hover{
+    opacity:0.9;
 }
 
 /* Koš - velikost bubliny */
