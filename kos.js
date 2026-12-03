@@ -136,9 +136,9 @@ if(confirmDelete){
         "click",
         function(){
 
-            if(!assetToDelete){
-                return;
-            }
+            createAutoBackup(
+                `Před trvalým smazáním položky ${assetToDelete.name}`
+            );
 
             const updatedDeletedAssets =
                 deletedAssets.filter(
