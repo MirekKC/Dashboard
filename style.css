@@ -1150,6 +1150,10 @@ tr:hover{
 #trash-list{
     max-width:800px;
     margin:0 auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
 }
 /* Koš - tlaèítko Obnovit */
 .restore-btn{
