@@ -22,7 +22,11 @@ let assetToDelete = null;
 if(deletedAssets.length === 0){
 
     trashList.innerHTML =
-        "<p>Koš je prázdný.</p>";
+        `
+        <p class="empty-trash">
+            Koš je prázdný.
+        </p>
+        `;
 
 }else{
 

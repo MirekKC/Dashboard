@@ -1194,3 +1194,10 @@ tr:hover{
 .trash-actions button{
     min-width:140px;
 }
+
+.empty-trash{
+    text-align:center;
+    color:var(--muted);
+    grid-column:1 / -1;
+    margin-top:30px;
+}
