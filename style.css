@@ -1146,6 +1146,14 @@ tr:hover{
 .info-panel strong{
     font-size:1.05rem;
 }
+
+
+.backup-divider{
+    height:1px;
+    background:#34415f;
+    margin:20px 0;
+}
+
 /* Koš - velikost bubliny */
 #trash-list{
     max-width:800px;
@@ -1197,7 +1205,13 @@ tr:hover{
 
 .empty-trash{
     text-align:center;
-    color:var(--muted);
+    color:white;
     grid-column:1 / -1;
     margin-top:30px;
+}
+
+.deleted-date{
+    color:var(--muted);
+    font-size:0.9rem;
+    margin-top:8px;
 }
