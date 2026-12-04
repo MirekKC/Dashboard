@@ -862,11 +862,13 @@ item.photos.forEach(photo => {
 // ======================================================
 // Automatické zálohy
 // ======================================================
-function createAutoBackup(){
-console.log("REASON:", reason);
+function createAutoBackup(reason){
+
     const backup = {
 
         createdAt: new Date().toISOString(),
+
+        reason: reason,
 
         assets: JSON.parse(
             localStorage.getItem("assets")
