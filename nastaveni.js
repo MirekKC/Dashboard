@@ -392,6 +392,11 @@ const autoBackup =
     JSON.parse(
         localStorage.getItem("autoBackup")
     );
+
+const restoreAutoBackup =
+    document.getElementById(
+        "restore-auto-backup"
+    );
     
 const lastAutoBackup =
     document.getElementById(
@@ -438,7 +443,46 @@ if(
         "Důvod: neuveden";
 
 }
+// ======================================================
+// PRVNÍ VERZE FUNKCE OBNOVENÍ AUTOMATICKÉ ZÁLOHY
+// ======================================================
+if(
+    restoreAutoBackup &&
+    autoBackup
+){
 
+    restoreAutoBackup.addEventListener(
+        "click",
+        function(){
+
+            const confirmed = confirm(
+                "Obnovit poslední automatickou zálohu?"
+            );
+
+            if(!confirmed){
+                return;
+            }
+
+            localStorage.setItem(
+                "assets",
+                JSON.stringify(
+                    autoBackup.assets || []
+                )
+            );
+
+            localStorage.setItem(
+                "deletedAssets",
+                JSON.stringify(
+                    autoBackup.deletedAssets || []
+                )
+            );
+
+            location.reload();
+
+        }
+    );
+
+}
 
 // ======================================================
 // PRVNÍ NAČTENÍ
