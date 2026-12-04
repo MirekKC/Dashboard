@@ -1,4 +1,31 @@
-﻿const deletedAssets =
+﻿console.log("KOS VERSION TEST");
+
+function createAutoBackup(reason){
+
+    const backup = {
+
+        createdAt: new Date().toISOString(),
+
+        reason: reason,
+
+        assets: JSON.parse(
+            localStorage.getItem("assets")
+        ) || [],
+
+        deletedAssets: JSON.parse(
+            localStorage.getItem("deletedAssets")
+        ) || []
+
+    };
+
+    localStorage.setItem(
+        "autoBackup",
+        JSON.stringify(backup)
+    );
+
+}
+
+const deletedAssets =
     JSON.parse(localStorage.getItem("deletedAssets")) || [];
 
 const trashList =
@@ -27,8 +54,9 @@ if(deletedAssets.length === 0){
             Koš je prázdný.
         </p>
         `;
+}
 
-}else{
+else{
 
     deletedAssets.forEach(asset => {
 
