@@ -533,11 +533,16 @@ if(cancelDelete){
 if(confirmDelete){
 
     confirmDelete.addEventListener("click",function(){
-createAutoBackup();
-            deletedAssets.push({
-    ...item,
-    deletedAt: new Date().toISOString()
-});
+
+        createAutoBackup(
+            `Před smazáním položky ${item.name}`
+        );
+
+        deletedAssets.push({
+            ...item,
+            deletedAt: new Date().toISOString()
+        });
+
 
 localStorage.setItem(
     "deletedAssets",
@@ -858,7 +863,7 @@ item.photos.forEach(photo => {
 // Automatické zálohy
 // ======================================================
 function createAutoBackup(){
-console.log("AUTO BACKUP");
+console.log("REASON:", reason);
     const backup = {
 
         createdAt: new Date().toISOString(),
