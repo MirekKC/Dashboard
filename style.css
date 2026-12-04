@@ -336,6 +336,55 @@ tr:hover{
 @media(max-width:900px){
 
     .sidebar{
+        display:block;
+        position:fixed;
+        left:-280px;
+        top:0;
+        width:260px;
+        height:100vh;
+        z-index:1000;
+        transition:.3s;
+    }
+
+    .sidebar.open{
+        left:0;
+    }
+
+    }
+
+    .mobile-header{
+        display:none;
+    }
+
+    .mobile-header{
+        display:flex;
+        align-items:center;
+        gap:12px;
+        padding:16px;
+        background:var(--card-bg);
+        border-bottom:1px solid #34415f;
+    }
+
+    #menu-toggle{
+        background:none;
+        border:none;
+        color:white;
+        font-size:24px;
+        cursor:pointer;
+    }
+
+    .mobile-title{
+        font-weight:600;
+    }
+    
+    .mobile-overlay{
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.5);
+        z-index:999;
+    }
+
+    .hidden{
         display:none;
     }
 
