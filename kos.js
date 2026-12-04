@@ -81,8 +81,6 @@ if(deletedAssets.length === 0){
                 "assets",
                 JSON.stringify(assets)
             );
-            
-createAutoBackup();
 
             const updatedDeletedAssets =
                 deletedAssets.filter(
