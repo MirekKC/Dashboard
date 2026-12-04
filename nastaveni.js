@@ -415,11 +415,29 @@ if(lastAutoBackup){
 
         lastAutoBackup.textContent =
             "Poslední automatická záloha: žádná";
-
     }
-
 }
 
+const autoBackupReason =
+    document.getElementById(
+        "auto-backup-reason"
+    );
+
+if(
+    autoBackupReason &&
+    autoBackup &&
+    autoBackup.reason
+){
+
+    autoBackupReason.textContent =
+        "Důvod: " + autoBackup.reason;
+
+}else if(autoBackupReason){
+
+    autoBackupReason.textContent =
+        "Důvod: neuveden";
+
+}
 
 
 // ======================================================

@@ -1181,6 +1181,12 @@ tr:hover{
     margin-top:4px;
 }
 
+#auto-backup-reason{
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 8px;
+}
+
 /* Koš - velikost bubliny */
 #trash-list{
     max-width:800px;
