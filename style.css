@@ -331,6 +331,9 @@ tr:hover{
     margin-top:4px;
 }
 
+.mobile-header{
+        display:none;
+    }
 /* Mobil */
 
 @media(max-width:900px){
@@ -350,11 +353,7 @@ tr:hover{
         left:0;
     }
 
-    }
-
-    .mobile-header{
-        display:none;
-    }
+    }    
 
     .mobile-header{
         display:flex;
