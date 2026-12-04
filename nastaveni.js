@@ -446,6 +446,26 @@ if(
 // ======================================================
 // PRVNÍ VERZE FUNKCE OBNOVENÍ AUTOMATICKÉ ZÁLOHY
 // ======================================================
+const restoreBackupModal =
+    document.getElementById(
+        "restore-backup-modal"
+    );
+
+const restoreBackupReasonModal =
+    document.getElementById(
+        "restore-backup-reason"
+    );
+
+const cancelRestoreBackup =
+    document.getElementById(
+        "cancel-restore-backup"
+    );
+
+const confirmRestoreBackup =
+    document.getElementById(
+        "confirm-restore-backup"
+    );
+
 if(
     restoreAutoBackup &&
     autoBackup
@@ -455,13 +475,38 @@ if(
         "click",
         function(){
 
-            const confirmed = confirm(
-                "Obnovit poslední automatickou zálohu?"
-            );
+    restoreBackupReasonModal.textContent =
+        autoBackup.reason || "";
 
-            if(!confirmed){
-                return;
-            }
+    restoreBackupModal.classList.remove(
+        "hidden"
+    );
+}
+    );
+}
+
+if(cancelRestoreBackup){
+
+    cancelRestoreBackup.addEventListener(
+
+        "click",
+
+        function(){
+
+            restoreBackupModal.classList.add(
+                "hidden"
+            );
+        }
+    );
+}
+
+if(confirmRestoreBackup){
+
+    confirmRestoreBackup.addEventListener(
+
+        "click",
+
+        function(){
 
             localStorage.setItem(
                 "assets",
@@ -476,14 +521,10 @@ if(
                     autoBackup.deletedAssets || []
                 )
             );
-
             location.reload();
-
         }
     );
-
 }
-
 // ======================================================
 // PRVNÍ NAČTENÍ
 // ======================================================

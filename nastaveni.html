@@ -138,39 +138,31 @@
                 </h2>
 
                 <p>
-
                     Počet položek:
                     <strong id="asset-count">
                         0
                     </strong>
-
                 </p>
 
                 <p>
-
                     Počet dokumentů:
                     <strong id="document-count">
                         0
                     </strong>
-
                 </p>
 
                 <p>
-
                     Počet fotografií:
                     <strong id="photo-count">
                         0
                     </strong>
-
                 </p>
 
                 <p>
-
                     Využití úložiště:
                     <strong id="storage-size">
                         0 kB
                     </strong>
-
                 </p>
 
             </div>
@@ -193,9 +185,7 @@
 
                 <p>
                     Účel:
-                    Evidence majetku,
-                    dokumentů, fotografií
-                    a záruk.
+                    Evidence majetku, dokumentů, fotografií a záruk.
                 </p>
 
                 </div>
@@ -213,13 +203,11 @@
         </h2>
 
         <p class="warning">
-⚠️ Import přepíše všechna aktuální data.
-</p>
+            ⚠️ Import přepíše všechna aktuální data.
+        </p>
 
         <p>
-
             Opravdu chcete pokračovat?
-
         </p>
 
         <div class="modal-actions">
@@ -235,6 +223,53 @@
         </div>
     </div>
 </div>
+
+<!-- ===== MODAL pro obnovení automatické zálohy ===== -->
+<div
+ id="restore-backup-modal"
+ class="modal hidden">
+
+ <div class="modal-content">
+
+ <h2>
+ Obnovit automatickou zálohu
+ </h2>
+
+ <p>
+ Opravdu chcete obnovit poslední automatickou zálohu?
+ </p>
+
+ <p class="warning">
+ ⚠️ Aktuální data budou nahrazena obsahem automatické zálohy.
+ </p>
+
+ <p id="restore-backup-reason">
+ </p>
+
+ <div class="modal-actions">
+
+ <button
+ id="cancel-restore-backup"
+ class="btn-cancel">
+
+ Zrušit
+
+ </button>
+
+ <button
+ id="confirm-restore-backup"
+ class="btn-confirm">
+
+ Obnovit
+
+ </button>
+
+ </div>
+
+ </div>
+
+</div>
+
 
     </main>
 
