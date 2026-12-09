@@ -364,7 +364,10 @@ tr:hover{
     }
 
 }
-
+.edit-row label{
+        width:90px;
+    }
+    
     .mobile-header{
         display:flex;
         align-items:center;
@@ -1204,6 +1207,12 @@ tr:hover{
 .info-panel strong{
     font-size:1.05rem;
 }
+
+.settings-layout .panel,
+.settings-bottom .panel{
+    width:100%;
+}
+
 /* Oddìlovaè záloh */
 .backup-divider{
     height:1px;
