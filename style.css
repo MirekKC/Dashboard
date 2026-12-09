@@ -368,6 +368,11 @@ tr:hover{
 .edit-row label{
         width:75px;
     }    
+.edit-row input,
+    .edit-row select{
+        flex:none;
+        width:180px;
+    }
 .mobile-header{
         display:flex;
         align-items:center;
