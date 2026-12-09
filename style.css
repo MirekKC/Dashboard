@@ -348,6 +348,7 @@ tr:hover{
         position:fixed;
         left:-280px;
         top:0;
+        padding-top:20px;
         width:260px;
         height:100vh;
         z-index:1000;
@@ -357,6 +358,12 @@ tr:hover{
     .sidebar.open{
         left:0;
     }
+   
+    .sidebar .logo{
+        display:none;
+    }
+
+}
 
     .mobile-header{
         display:flex;
