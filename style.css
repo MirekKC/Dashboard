@@ -361,18 +361,16 @@ tr:hover{
         display:none;
 }
 
-}
 .edit-row{
         gap:8px;
     }
 .edit-row label{
-        width:75px;
+        width:140px;
     }    
 .edit-row input,
-    .edit-row select{
-        flex:none;
-        width:180px;
-    }
+.edit-row select{
+    flex:1;
+}
 .mobile-header{
         display:flex;
         align-items:center;
@@ -434,7 +432,7 @@ tr:hover{
         height:44px;
         padding:0 16px;
 }
-
+}
 /* Podkategorie (Majetek atd.) */
 
 .assets-header{
