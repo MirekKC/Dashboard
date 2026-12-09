@@ -332,10 +332,15 @@ tr:hover{
 }
 
 .mobile-header{
-        display:none;
-    }
-/* Mobil */
+    display:none;
+}
 
+.mobile-header{
+    position:relative;
+    z-index:1001;
+}
+
+/* Mobil */
 @media(max-width:900px){
 
     .sidebar{
@@ -352,8 +357,6 @@ tr:hover{
     .sidebar.open{
         left:0;
     }
-
-    }    
 
     .mobile-header{
         display:flex;
@@ -375,7 +378,7 @@ tr:hover{
     .mobile-title{
         font-weight:600;
     }
-    
+
     .mobile-overlay{
         position:fixed;
         inset:0;
