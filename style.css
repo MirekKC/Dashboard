@@ -343,7 +343,7 @@ tr:hover{
 /* Mobil */
 @media(max-width:900px){
 
-    .sidebar{
+.sidebar{
         display:block;
         position:fixed;
         left:-280px;
@@ -354,21 +354,21 @@ tr:hover{
         z-index:1000;
         transition:.3s;
     }
-
-    .sidebar.open{
+.sidebar.open{
         left:0;
     }
-   
-    .sidebar .logo{
+.sidebar .logo{
         display:none;
-    }
+}
 
 }
-.edit-row label{
-        width:90px;
+.edit-row{
+        gap:8px;
     }
-    
-    .mobile-header{
+.edit-row label{
+        width:75px;
+    }    
+.mobile-header{
         display:flex;
         align-items:center;
         gap:12px;
@@ -377,7 +377,7 @@ tr:hover{
         border-bottom:1px solid #34415f;
     }
 
-    #menu-toggle{
+#menu-toggle{
         background:none;
         border:none;
         color:white;
@@ -385,40 +385,49 @@ tr:hover{
         cursor:pointer;
     }
 
-    .mobile-title{
+.mobile-title{
         font-weight:600;
     }
 
-    .mobile-overlay{
+.mobile-overlay{
         position:fixed;
         inset:0;
         background:rgba(0,0,0,.5);
         z-index:999;
     }
 
-    .hidden{
+.hidden{
         display:none;
     }
 
-    .grid{
+.grid{
         flex-direction:column;
     }
 
-    .content{
+.content{
         width:100%;
         padding:20px;
     }
 
-    table{
+.table{
         display:none;
     }
 
-    .cards{
+.cards{
         grid-template-columns:repeat(2,1fr);
     }
 
-    .panel{
+.panel{
         width:100%;
+    }
+.search-input{
+        width:220px;
+        height:44px;
+    }
+
+.add-button{
+        height:44px;
+        padding:0 16px;
     }
 }
 
