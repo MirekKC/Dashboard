@@ -1371,5 +1371,54 @@ tr:hover{
   .settings-bottom{
     grid-template-columns:1fr;
   }
+}
+
+/* Sériové èíslo - políèko s fotoaparátem */
+.serial-input-wrapper{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex:1;
+    min-width:0;
+}
+
+#edit-view .serial-input-wrapper #edit-serial{
+    flex:1;
+    width:100%;
+    min-width:0;
+}
+
+.serial-camera-button{
+    flex:0 0 40px;
+    width:40px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--primary);
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+.serial-camera-button:hover{
+    background:#2563eb;
+}
+
+/* Mobilní zobrazení */
+@media(max-width:900px){
+
+    .serial-input-wrapper{
+        gap:6px;
+    }
+
+    .serial-camera-button{
+        flex:0 0 36px;
+        width:36px;
+        height:40px;
+        font-size:18px;
+    }
 
 }
