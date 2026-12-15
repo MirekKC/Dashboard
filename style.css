@@ -1334,3 +1334,45 @@ tr:hover{
     font-size:0.9rem;
     margin-top:8px;
 }
+
+/* Detail položky - mobilní úpravy */
+@media(max-width:900px){
+
+  /* Kompaktnìjší formuláø */
+  #edit-view .edit-row{
+    gap:8px;
+  }
+
+  #edit-view .edit-row label{
+    width:105px;
+    flex-shrink:0;
+    font-size:13px;
+  }
+
+  #edit-view .edit-row input,
+  #edit-view .edit-row select,
+  #edit-view .edit-row textarea{
+    flex:1 1 0;
+    width:0;
+    min-width:0;
+    padding:10px;
+    font-size:14px;
+  }
+
+  /* Menší spodní tlaèítka */
+  .edit-actions{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+  }
+
+  #save-edit,
+  #delete-asset{
+    flex:1 1 0;
+    min-width:0;
+    padding:12px 8px;
+    font-size:13px;
+    white-space:nowrap;
+  }
+
+}
