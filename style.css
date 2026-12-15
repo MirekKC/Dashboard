@@ -340,100 +340,6 @@ tr:hover{
     z-index:1001;
 }
 
-/* Mobil */
-@media(max-width:900px){
-
-.sidebar{
-        display:block;
-        position:fixed;
-        left:-280px;
-        top:0;
-        padding-top:70px;
-        width:260px;
-        height:100vh;
-        z-index:1000;
-        transition:.3s;
-    }
-.sidebar.open{
-        left:0;
-    }
-.sidebar .logo{
-        display:none;
-}
-
-.edit-row{
-        gap:8px;
-    }
-.edit-row label{
-        width:140px;
-    }    
-.edit-row input,
-.edit-row select{
-    flex:1;
-}
-.mobile-header{
-        display:flex;
-        align-items:center;
-        gap:12px;
-        padding:16px;
-        background:var(--card-bg);
-        border-bottom:1px solid #34415f;
-    }
-
-#menu-toggle{
-        background:none;
-        border:none;
-        color:white;
-        font-size:24px;
-        cursor:pointer;
-    }
-
-.mobile-title{
-        font-weight:600;
-    }
-
-.mobile-overlay{
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,.5);
-        z-index:999;
-    }
-
-.hidden{
-        display:none;
-    }
-
-.grid{
-        flex-direction:column;
-    }
-
-.content{
-        width:100%;
-        padding:20px;
-    }
-
-.table{
-        display:none;
-    }
-
-.cards{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-.panel{
-        width:95%;
-        margin:0 auto;
-    }
-.search-input{
-        width:220px;
-        height:44px;
-    }
-
-.add-button{
-        height:44px;
-        padding:0 16px;
-}
-}
 /* Podkategorie (Majetek atd.) */
 
 .assets-header{
@@ -961,32 +867,11 @@ tr:hover{
     display:none;
 }
 
-@media(max-width:900px){
-
-    .desktop-events{
-        display:none;
-    }
-
-    .mobile-events{
-        display:flex;
-        flex-direction:column;
-        gap:12px;
-        width:85%;
-        margin:0 auto;
-    }
-}
 /* Detail.html - Wrapper (rozdìlovník info vs. dokumenty) */
 .detail-layout{
     display:grid;
     grid-template-columns:62% 32%;
     gap:30px;
-}
-
-@media(max-width:900px){
-
-    .detail-layout{
-        grid-template-columns:1fr;
-    }
 }
 
 /* Detail.html - dokumenty vs. fotky */
@@ -1334,11 +1219,118 @@ tr:hover{
     font-size:0.9rem;
     margin-top:8px;
 }
+/* =========================================
+   MOBILNÍ ZOBRAZENÍ
+   ========================================= */
 
-/* Detail položky - mobilní úpravy */
 @media(max-width:900px){
 
-  /* Kompaktnìjší formuláø */
+  /* Mobilní navigace */
+  .sidebar{
+    display:block;
+    position:fixed;
+    left:-280px;
+    top:0;
+    padding-top:70px;
+    width:260px;
+    height:100vh;
+    z-index:1000;
+    transition:.3s;
+  }
+
+  .sidebar.open{
+    left:0;
+  }
+
+  .sidebar .logo{
+    display:none;
+  }
+
+  .mobile-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:16px;
+    background:var(--card-bg);
+    border-bottom:1px solid #34415f;
+  }
+
+  #menu-toggle{
+    background:none;
+    border:none;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+  }
+
+  .mobile-title{
+    font-weight:600;
+  }
+
+  .mobile-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    z-index:999;
+  }
+
+  .hidden{
+    display:none;
+  }
+
+  /* Hlavní rozložení */
+  .grid{
+    flex-direction:column;
+  }
+
+  .content{
+    width:100%;
+    padding:20px;
+  }
+
+  .table{
+    display:none;
+  }
+
+  .cards{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .panel{
+    width:95%;
+    margin:0 auto;
+  }
+
+  /* Majetek - vyhledávání a pøidání položky */
+  .search-input{
+    width:220px;
+    height:44px;
+  }
+
+  .add-button{
+    height:44px;
+    padding:0 16px;
+  }
+
+  /* Události */
+  .desktop-events{
+    display:none;
+  }
+
+  .mobile-events{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    width:85%;
+    margin:0 auto;
+  }
+
+  /* Detail položky - rozložení */
+  .detail-layout{
+    grid-template-columns:1fr;
+  }
+
+  /* Detail položky - kompaktní formuláø */
   #edit-view .edit-row{
     gap:8px;
   }
@@ -1359,7 +1351,7 @@ tr:hover{
     font-size:14px;
   }
 
-  /* Menší spodní tlaèítka */
+  /* Detail položky - spodní tlaèítka */
   .edit-actions{
     display:flex;
     gap:10px;
@@ -1373,6 +1365,11 @@ tr:hover{
     padding:12px 8px;
     font-size:13px;
     white-space:nowrap;
+  }
+
+  /* Nastavení */
+  .settings-bottom{
+    grid-template-columns:1fr;
   }
 
 }
