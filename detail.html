@@ -318,14 +318,30 @@
             </div>
 
             <div class="edit-row">
+    <label for="edit-serial">Sériové číslo:</label>
 
-                <label>Sériové číslo:</label>
+    <div class="serial-input-wrapper">
+        <input
+            type="text"
+            id="edit-serial">
 
-                <input
-                    type="text"
-                    id="edit-serial">
+        <button
+            type="button"
+            id="scan-serial"
+            class="serial-camera-button"
+            title="Vyfotit sériové číslo"
+            aria-label="Vyfotit sériové číslo">
+            📷
+        </button>
+    </div>
 
-            </div>
+    <input
+        type="file"
+        id="serial-photo"
+        accept="image/*"
+        capture="environment"
+        hidden>
+</div>
 
             <div class="edit-row edit-row-note">
 
