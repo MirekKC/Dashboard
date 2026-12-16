@@ -1409,6 +1409,17 @@ tr:hover{
     background:#2563eb;
 }
 
+/* Sériové èíslo pøi pøidávání majetku - ikonka v pravé èásti, øádek na celou šíøku */
+#asset-modal .serial-input-wrapper{
+    width:100%;
+}
+
+#asset-modal #asset-serial{
+    flex:1;
+    width:100%;
+    min-width:0;
+}
+
 /* Mobilní zobrazení */
 @media(max-width:900px){
 
