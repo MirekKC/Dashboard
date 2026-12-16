@@ -1423,4 +1423,9 @@ tr:hover{
         font-size:18px;
     }
 
+    .serial-input-wrapper #asset-serial{
+        flex:1;
+        width:100%;
+        min-width:0;
+}
 }
