@@ -1,10 +1,10 @@
-/*
-  DOMÁCÍ HLÍDAÈ
-  Rozpoznávání sériovıch èísel z fotografie
+ï»¿/*
+  DOMÃCÃ HLÃDAÄŒ
+  RozpoznÃ¡vÃ¡nÃ­ sÃ©riovÃ½ch ÄÃ­sel z fotografie
 
-  Spoleènı soubor pro:
+  SpoleÄnÃ½ soubor pro:
   - Detail majetku
-  - Pøidání nového majetku
+  - PÅ™idÃ¡nÃ­ novÃ©ho majetku
 */
 
 (() => {
@@ -15,7 +15,7 @@
 
   let ocrLoader = null;
 
-  // Naètení knihovny pro rozpoznávání textu
+  // NaÄtenÃ­ knihovny pro rozpoznÃ¡vÃ¡nÃ­ textu
   function loadOCR() {
 
     if (
@@ -45,7 +45,7 @@
           resolve(window.Tesseract);
         } else {
           reject(
-            new Error("Knihovna OCR se nenaèetla správnì.")
+            new Error("Knihovna OCR se nenaÄetla sprÃ¡vnÄ›.")
           );
         }
 
@@ -53,7 +53,7 @@
 
       script.onerror = () => {
         reject(
-          new Error("Nepodaøilo se naèíst knihovnu OCR.")
+          new Error("NepodaÅ™ilo se naÄÃ­st knihovnu OCR.")
         );
       };
 
@@ -68,7 +68,7 @@
   }
 
 
-  // Inicializace tlaèítka fotoaparátu
+  // Inicializace tlaÄÃ­tka fotoaparÃ¡tu
   function initScanner(buttonId, inputId) {
 
     const button = document.getElementById(buttonId);
@@ -78,18 +78,18 @@
       return;
     }
 
-    // Skryté pole pro vıbìr fotografie
+    // SkrytÃ© pole pro vÃ½bÄ›r fotografie
     const picker = document.createElement("input");
 
     picker.type = "file";
     picker.accept = "image/*";
 
-    // Na mobilu preferujeme zadní fotoaparát
+    // Na mobilu preferujeme zadnÃ­ fotoaparÃ¡t
     picker.setAttribute("capture", "environment");
 
     picker.setAttribute(
       "aria-label",
-      "Vybrat fotografii sériového èísla"
+      "Vybrat fotografii sÃ©riovÃ©ho ÄÃ­sla"
     );
 
     picker.hidden = true;
@@ -97,7 +97,7 @@
     document.body.appendChild(picker);
 
 
-    // Kliknutí na ikonu fotoaparátu
+    // KliknutÃ­ na ikonu fotoaparÃ¡tu
     button.addEventListener("click", () => {
 
       if (button.disabled) {
@@ -110,7 +110,7 @@
     });
 
 
-    // Zpracování fotografie
+    // ZpracovÃ¡nÃ­ fotografie
     picker.addEventListener("change", async () => {
 
       const file = picker.files && picker.files[0];
@@ -121,7 +121,7 @@
 
       if (!file.type.startsWith("image/")) {
 
-        alert("Vyber prosím fotografii.");
+        alert("Vyber prosÃ­m fotografii.");
         return;
 
       }
@@ -129,16 +129,16 @@
       const previousTitle = button.title;
 
       button.disabled = true;
-      button.title = "Rozpoznávám sériové èíslo...";
+      button.title = "RozpoznÃ¡vÃ¡m sÃ©riovÃ© ÄÃ­slo...";
 
       button.setAttribute("aria-busy", "true");
 
       try {
 
-        // Naètení OCR
+        // NaÄtenÃ­ OCR
         const tesseract = await loadOCR();
 
-        // Rozpoznání textu z fotografie
+        // RozpoznÃ¡nÃ­ textu z fotografie
         const result = await tesseract.recognize(
           file,
           "eng"
@@ -149,19 +149,19 @@
         ).trim();
 
 
-        // Pokud nebyl rozpoznán ádnı text
+        // Pokud nebyl rozpoznÃ¡n Å¾Ã¡dnÃ½ text
         if (!rawText) {
 
           alert(
-            "Na fotografii se nepodaøilo rozpoznat text. " +
-            "Zkus ostøejší snímek."
+            "Na fotografii se nepodaÅ™ilo rozpoznat text. " +
+            "Zkus ostÅ™ejÅ¡Ã­ snÃ­mek."
           );
 
           return;
         }
 
 
-        // Úprava rozpoznaného textu
+        // Ãšprava rozpoznanÃ©ho textu
         const suggestion = rawText
           .split(/\r?\n/)
           .map(line => line.trim())
@@ -170,13 +170,13 @@
           .replace(/\s+/g, " ");
 
 
-        // Kontrola uivatelem
+        // Kontrola uÅ¾ivatelem
         const confirmed = window.prompt(
-          "Zkontroluj sériové èíslo a pøípadnì ho oprav:",
+          "Zkontroluj sÃ©riovÃ© ÄÃ­slo a pÅ™Ã­padnÄ› ho oprav:",
           suggestion
         );
 
-        // Uivatel zrušil potvrzení
+        // UÅ¾ivatel zruÅ¡il potvrzenÃ­
         if (confirmed === null) {
           return;
         }
@@ -188,7 +188,7 @@
         }
 
 
-        // Vyplnìní sériového èísla
+        // VyplnÄ›nÃ­ sÃ©riovÃ©ho ÄÃ­sla
         input.value = serial;
 
         input.dispatchEvent(
@@ -204,19 +204,19 @@
       } catch (error) {
 
         console.error(
-          "Chyba rozpoznávání sériového èísla:",
+          "Chyba rozpoznÃ¡vÃ¡nÃ­ sÃ©riovÃ©ho ÄÃ­sla:",
           error
         );
 
         alert(
-          "Rozpoznávání se nepodaøilo. " +
-          "Zkontroluj pøipojení k internetu " +
+          "RozpoznÃ¡vÃ¡nÃ­ se nepodaÅ™ilo. " +
+          "Zkontroluj pÅ™ipojenÃ­ k internetu " +
           "a zkus to znovu."
         );
 
       } finally {
 
-        // Obnovení tlaèítka
+        // ObnovenÃ­ tlaÄÃ­tka
         button.disabled = false;
         button.title = previousTitle;
 
@@ -231,16 +231,16 @@
   }
 
 
-  // Spuštìní pro obì stránky
+  // SpuÅ¡tÄ›nÃ­ pro obÄ› strÃ¡nky
   function init() {
 
-    // Detail existujícího majetku
+    // Detail existujÃ­cÃ­ho majetku
     initScanner(
       "scan-serial",
       "edit-serial"
     );
 
-    // Pøidání nového majetku
+    // PÅ™idÃ¡nÃ­ novÃ©ho majetku
     initScanner(
       "add-serial-camera",
       "asset-serial"
@@ -249,7 +249,7 @@
   }
 
 
-  // Spuštìní po naètení stránky
+  // SpuÅ¡tÄ›nÃ­ po naÄtenÃ­ strÃ¡nky
   if (document.readyState === "loading") {
 
     document.addEventListener(
