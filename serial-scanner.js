@@ -1,17 +1,18 @@
 ﻿/*
  DOMÁCÍ HLÍDAČ
- Rozpoznávání sériových čísel z fotografie
+ Rozpoznávání sériových čísel
 
- Společný soubor pro:
+ Společný soubor:
  - Detail majetku
  - Přidání nového majetku
 
  Funkce:
- - Fotografování nebo výběr snímku
- - Náhled s výběrovým rámečkem
- - Posouvání a přibližování fotografie
- - OCR pouze z vybrané oblasti
- - Ruční kontrola před vložením
+ - Živý náhled fotoaparátu
+ - Zaměřovací rámeček
+ - Zoom podle možností zařízení
+ - Oříznutí fotografie
+ - Úprava obrazu pro OCR
+ - Ruční potvrzení výsledku
 */
 
 (() => {
@@ -25,12 +26,14 @@
 
     let ocrLoader = null;
     let workerPromise = null;
+    let scannerActive = false;
 
     // ==========================================
-    // OCR
+    // OCR KNIHOVNA
     // ==========================================
 
     function loadOCR() {
+
         if (
             window.Tesseract &&
             typeof window.Tesseract.createWorker === "function"
@@ -43,20 +46,23 @@
         }
 
         ocrLoader = new Promise((resolve, reject) => {
+
             const script = document.createElement("script");
 
             script.src = OCR_URL;
             script.async = true;
 
             script.onload = () => {
+
                 if (
                     window.Tesseract &&
                     typeof window.Tesseract.createWorker === "function"
                 ) {
                     resolve(window.Tesseract);
                 } else {
-                    reject(new Error("Knihovna OCR se nenačetla."));
+                    reject(new Error("OCR knihovna není dostupná."));
                 }
+
             };
 
             script.onerror = () => {
@@ -64,6 +70,7 @@
             };
 
             document.head.appendChild(script);
+
         }).catch(error => {
             ocrLoader = null;
             throw error;
@@ -73,26 +80,33 @@
     }
 
     async function getWorker() {
+
         if (workerPromise) {
             return workerPromise;
         }
 
         workerPromise = (async () => {
+
             const tesseract = await loadOCR();
 
             const worker = await tesseract.createWorker("eng", 1);
 
             try {
+
                 await worker.setParameters({
                     tessedit_char_whitelist: SERIAL_CHARACTERS,
                     preserve_interword_spaces: "1"
                 });
 
                 return worker;
+
             } catch (error) {
+
                 await worker.terminate();
                 throw error;
+
             }
+
         })().catch(error => {
             workerPromise = null;
             throw error;
@@ -102,6 +116,7 @@
     }
 
     function cleanSerial(text) {
+
         return text
             .split(/\r?\n/)
             .map(line => line.trim())
@@ -109,6 +124,7 @@
             .join(" ")
             .replace(/\s+/g, " ")
             .trim();
+
     }
 
     // ==========================================
@@ -116,6 +132,7 @@
     // ==========================================
 
     function createStatus() {
+
         const status = document.createElement("div");
 
         status.setAttribute("role", "status");
@@ -147,41 +164,220 @@
     }
 
     // ==========================================
-    // NAČTENÍ FOTOGRAFIE
+    // ÚPRAVA OBRAZU PRO OCR
     // ==========================================
 
-    function loadImage(file) {
-        return new Promise((resolve, reject) => {
-            const url = URL.createObjectURL(file);
-            const image = new Image();
+    function prepareImage(source) {
 
-            image.onload = () => {
-                URL.revokeObjectURL(url);
-                resolve(image);
-            };
+        const canvas = document.createElement("canvas");
 
-            image.onerror = () => {
-                URL.revokeObjectURL(url);
-                reject(new Error("Fotografii nelze otevřít."));
-            };
+        const sourceWidth = source.width;
+        const sourceHeight = source.height;
 
-            image.src = url;
+        if (!sourceWidth || !sourceHeight) {
+            throw new Error("Neplatný rozměr fotografie.");
+        }
+
+        // Menší text zvětšíme pro lepší OCR.
+        // Velké fotografie zbytečně nezvětšujeme.
+
+        const scale = Math.min(
+            3,
+            Math.max(1, 1800 / sourceWidth)
+        );
+
+        canvas.width = Math.round(sourceWidth * scale);
+        canvas.height = Math.round(sourceHeight * scale);
+
+        const context = canvas.getContext("2d", {
+            willReadFrequently: true
         });
+
+        if (!context) {
+            throw new Error("Nelze zpracovat fotografii.");
+        }
+
+        context.imageSmoothingEnabled = true;
+        context.imageSmoothingQuality = "high";
+
+        context.drawImage(
+            source,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        const imageData = context.getImageData(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+        const data = imageData.data;
+
+        // Převod na odstíny šedi a zvýšení kontrastu.
+        // Zachováváme i světlé písmo na tmavém štítku.
+
+        for (let i = 0; i < data.length; i += 4) {
+
+            const gray =
+                data[i] * 0.299 +
+                data[i + 1] * 0.587 +
+                data[i + 2] * 0.114;
+
+            const contrast = 1.45;
+
+            const value = Math.max(
+                0,
+                Math.min(
+                    255,
+                    (gray - 128) * contrast + 128
+                )
+            );
+
+            data[i] = value;
+            data[i + 1] = value;
+            data[i + 2] = value;
+        }
+
+        context.putImageData(imageData, 0, 0);
+
+        return canvas;
     }
 
     // ==========================================
-    // VÝBĚR OBLASTI FOTOGRAFIE
+    // OCR A POTVRZENÍ
     // ==========================================
 
-    function selectImageArea(image) {
-        return new Promise(resolve => {
+    async function recognizeSerial(image, input) {
+
+        let status = null;
+
+        try {
+
+            status = createStatus();
+
+            status.textContent =
+                "Upravuji fotografii pro rozpoznávání...";
+
+            const prepared = prepareImage(image);
+
+            status.textContent =
+                "Načítám rozpoznávání textu...";
+
+            const worker = await getWorker();
+
+            status.textContent =
+                "Rozpoznávám sériové číslo...";
+
+            // Režim pro jeden blok textu.
+            // Umožňuje také dvouřádkové sériové číslo.
+
+            await worker.setParameters({
+                tessedit_pageseg_mode: "6"
+            });
+
+            const result = await worker.recognize(prepared);
+
+            const rawText = (
+                result &&
+                result.data &&
+                result.data.text
+            ) || "";
+
+            status.remove();
+            status = null;
+
+            const suggestion = cleanSerial(rawText);
+
+            if (!suggestion) {
+
+                alert(
+                    "Nepodařilo se rozpoznat sériové číslo. " +
+                    "Zkus lepší osvětlení nebo bližší záběr."
+                );
+
+                return;
+            }
+
+            const confirmed = window.prompt(
+                "Zkontroluj sériové číslo a případně ho oprav:",
+                suggestion
+            );
+
+            if (confirmed === null) {
+                return;
+            }
+
+            const serial = confirmed.trim();
+
+            if (!serial) {
+                return;
+            }
+
+            input.value = serial;
+
+            input.dispatchEvent(
+                new Event("input", { bubbles: true })
+            );
+
+            input.dispatchEvent(
+                new Event("change", { bubbles: true })
+            );
+
+            input.focus();
+
+        } finally {
+
+            if (status) {
+                status.remove();
+            }
+
+        }
+    }
+
+    // ==========================================
+    // VLASTNÍ FOTOAPARÁT
+    // ==========================================
+
+    async function openCamera() {
+
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ) {
+            throw new Error(
+                "Prohlížeč nepodporuje přístup k fotoaparátu."
+            );
+        }
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+                facingMode: {
+                    ideal: "environment"
+                },
+                width: {
+                    ideal: 1920
+                },
+                height: {
+                    ideal: 1080
+                }
+            }
+        });
+
+        return new Promise((resolve, reject) => {
+
+            let finished = false;
 
             const overlay = document.createElement("div");
 
             Object.assign(overlay.style, {
                 position: "fixed",
                 inset: "0",
-                background: "rgba(0,0,0,0.88)",
+                background: "#101418",
                 zIndex: "100000",
                 display: "flex",
                 flexDirection: "column",
@@ -195,10 +391,10 @@
 
             const title = document.createElement("div");
 
-            title.textContent = "Zaměř sériové číslo do rámečku";
+            title.textContent = "Zaměř sériové číslo";
 
             Object.assign(title.style, {
-                fontSize: "17px",
+                fontSize: "18px",
                 fontWeight: "600",
                 textAlign: "center",
                 marginBottom: "8px"
@@ -207,7 +403,7 @@
             const description = document.createElement("div");
 
             description.textContent =
-                "Posuň fotografii prstem a případně ji přibliž.";
+                "Umísti celé sériové číslo do zeleného rámečku.";
 
             Object.assign(description.style, {
                 fontSize: "13px",
@@ -216,34 +412,44 @@
                 marginBottom: "16px"
             });
 
+            // ==================================
+            // ŽIVÝ OBRAZ
+            // ==================================
+
             const viewport = document.createElement("div");
 
             Object.assign(viewport.style, {
                 position: "relative",
                 width: "100%",
-                maxWidth: "600px",
-                height: "min(55vh, 430px)",
-                minHeight: "220px",
+                maxWidth: "650px",
+                height: "min(58vh, 450px)",
+                minHeight: "200px",
+                background: "#000000",
                 overflow: "hidden",
-                background: "#111111",
-                borderRadius: "12px",
-                touchAction: "none",
-                cursor: "grab",
-                userSelect: "none"
+                borderRadius: "12px"
             });
 
-            const canvas = document.createElement("canvas");
-            const context = canvas.getContext("2d");
+            const video = document.createElement("video");
 
-            Object.assign(canvas.style, {
+            video.autoplay = true;
+            video.playsInline = true;
+            video.muted = true;
+
+            Object.assign(video.style, {
                 width: "100%",
                 height: "100%",
+                objectFit: "contain",
                 display: "block"
             });
 
-            viewport.appendChild(canvas);
+            video.srcObject = stream;
 
-            // Viditelný výběrový rámeček
+            viewport.appendChild(video);
+
+            // ==================================
+            // ZAMĚŘOVACÍ RÁMEČEK
+            // ==================================
+
             const frame = document.createElement("div");
 
             Object.assign(frame.style, {
@@ -261,43 +467,57 @@
 
             viewport.appendChild(frame);
 
-            // Posuvník přiblížení
+            // ==================================
+            // PŘIBLÍŽENÍ FOTOAPARÁTU
+            // ==================================
+
             const zoomWrapper = document.createElement("div");
 
             Object.assign(zoomWrapper.style, {
                 width: "100%",
-                maxWidth: "600px",
+                maxWidth: "650px",
                 marginTop: "18px",
-                display: "flex",
+                display: "none",
                 alignItems: "center",
                 gap: "12px"
             });
 
             const zoomLabel = document.createElement("span");
+
             zoomLabel.textContent = "Přiblížení";
 
             const zoom = document.createElement("input");
 
             zoom.type = "range";
-            zoom.min = "1";
-            zoom.max = "4";
-            zoom.step = "0.05";
-            zoom.value = "1";
-            zoom.setAttribute("aria-label", "Přiblížení fotografie");
+            zoom.setAttribute(
+                "aria-label",
+                "Přiblížení fotoaparátu"
+            );
 
             zoom.style.flex = "1";
 
-            zoomWrapper.append(zoomLabel, zoom);
+            const zoomValue = document.createElement("span");
 
-            // Tlačítka
+            zoomValue.textContent = "1×";
+
+            zoomWrapper.append(
+                zoomLabel,
+                zoom,
+                zoomValue
+            );
+
+            // ==================================
+            // TLAČÍTKA
+            // ==================================
+
             const buttons = document.createElement("div");
 
             Object.assign(buttons.style, {
                 display: "flex",
                 gap: "12px",
-                marginTop: "22px",
                 width: "100%",
-                maxWidth: "600px"
+                maxWidth: "650px",
+                marginTop: "22px"
             });
 
             const cancelButton = document.createElement("button");
@@ -305,30 +525,35 @@
             cancelButton.type = "button";
             cancelButton.textContent = "Zrušit";
 
-            const confirmButton = document.createElement("button");
+            const captureButton = document.createElement("button");
 
-            confirmButton.type = "button";
-            confirmButton.textContent = "Rozpoznat";
+            captureButton.type = "button";
+            captureButton.textContent = "📷 Vyfotit";
 
-            [cancelButton, confirmButton].forEach(button => {
+            [cancelButton, captureButton].forEach(button => {
+
                 Object.assign(button.style, {
                     flex: "1",
-                    padding: "13px",
+                    padding: "14px",
                     border: "none",
                     borderRadius: "10px",
                     fontSize: "15px",
                     fontWeight: "600",
                     cursor: "pointer"
                 });
+
             });
 
             cancelButton.style.background = "#555555";
             cancelButton.style.color = "#ffffff";
 
-            confirmButton.style.background = "#4caf50";
-            confirmButton.style.color = "#ffffff";
+            captureButton.style.background = "#4caf50";
+            captureButton.style.color = "#ffffff";
 
-            buttons.append(cancelButton, confirmButton);
+            buttons.append(
+                cancelButton,
+                captureButton
+            );
 
             overlay.append(
                 title,
@@ -341,212 +566,372 @@
             document.body.appendChild(overlay);
 
             // ==================================
-            // VYKRESLOVÁNÍ FOTOGRAFIE
+            // UKONČENÍ FOTOAPARÁTU
             // ==================================
 
-            let scale = 1;
-            let offsetX = 0;
-            let offsetY = 0;
+            function finish(result, error = null) {
 
-            let dragging = false;
-            let lastX = 0;
-            let lastY = 0;
-
-            let baseScale = 1;
-
-            function resizeCanvas() {
-                const rect = viewport.getBoundingClientRect();
-
-                canvas.width = Math.max(1, Math.round(rect.width));
-                canvas.height = Math.max(1, Math.round(rect.height));
-
-                baseScale = Math.min(
-                    canvas.width / image.naturalWidth,
-                    canvas.height / image.naturalHeight
-                );
-
-                draw();
-            }
-
-            function draw() {
-                const width = image.naturalWidth * baseScale * scale;
-                const height = image.naturalHeight * baseScale * scale;
-
-                const x = (canvas.width - width) / 2 + offsetX;
-                const y = (canvas.height - height) / 2 + offsetY;
-
-                context.clearRect(
-                    0,
-                    0,
-                    canvas.width,
-                    canvas.height
-                );
-
-                context.drawImage(
-                    image,
-                    x,
-                    y,
-                    width,
-                    height
-                );
-            }
-
-            resizeCanvas();
-
-            // ==================================
-            // POSOUVÁNÍ FOTOGRAFIE
-            // ==================================
-
-            viewport.addEventListener("pointerdown", event => {
-                dragging = true;
-
-                lastX = event.clientX;
-                lastY = event.clientY;
-
-                viewport.setPointerCapture(event.pointerId);
-            });
-
-            viewport.addEventListener("pointermove", event => {
-                if (!dragging) {
-                    return;
-                }
-
-                offsetX += event.clientX - lastX;
-                offsetY += event.clientY - lastY;
-
-                lastX = event.clientX;
-                lastY = event.clientY;
-
-                draw();
-            });
-
-            function stopDragging() {
-                dragging = false;
-            }
-
-            viewport.addEventListener("pointerup", stopDragging);
-            viewport.addEventListener("pointercancel", stopDragging);
-
-            zoom.addEventListener("input", () => {
-                scale = Number(zoom.value);
-                draw();
-            });
-
-            // ==================================
-            // OŘÍZNUTÍ VYBRANÉ OBLASTI
-            // ==================================
-
-            function cropSelection() {
-                const frameRect = frame.getBoundingClientRect();
-                const canvasRect = canvas.getBoundingClientRect();
-
-                const frameX = frameRect.left - canvasRect.left;
-                const frameY = frameRect.top - canvasRect.top;
-
-                const frameWidth = frameRect.width;
-                const frameHeight = frameRect.height;
-
-                const displayedWidth =
-                    image.naturalWidth * baseScale * scale;
-
-                const displayedHeight =
-                    image.naturalHeight * baseScale * scale;
-
-                const imageX =
-                    (canvas.width - displayedWidth) / 2 + offsetX;
-
-                const imageY =
-                    (canvas.height - displayedHeight) / 2 + offsetY;
-
-                const factor = baseScale * scale;
-
-                let sx = (frameX - imageX) / factor;
-                let sy = (frameY - imageY) / factor;
-
-                let sw = frameWidth / factor;
-                let sh = frameHeight / factor;
-
-                // Omezení na hranice fotografie
-                const right = Math.min(
-                    image.naturalWidth,
-                    sx + sw
-                );
-
-                const bottom = Math.min(
-                    image.naturalHeight,
-                    sy + sh
-                );
-
-                sx = Math.max(0, sx);
-                sy = Math.max(0, sy);
-
-                sw = right - sx;
-                sh = bottom - sy;
-
-                if (sw <= 0 || sh <= 0) {
-                    return null;
-                }
-
-                const cropped = document.createElement("canvas");
-
-                cropped.width = Math.max(1, Math.round(sw));
-                cropped.height = Math.max(1, Math.round(sh));
-
-                const croppedContext = cropped.getContext("2d");
-
-                croppedContext.drawImage(
-                    image,
-                    sx,
-                    sy,
-                    sw,
-                    sh,
-                    0,
-                    0,
-                    cropped.width,
-                    cropped.height
-                );
-
-                return cropped;
-            }
-
-            // ==================================
-            // UKONČENÍ VÝBĚRU
-            // ==================================
-
-            let finished = false;
-
-            function finish(result) {
                 if (finished) {
                     return;
                 }
 
                 finished = true;
 
-                window.removeEventListener("resize", resizeCanvas);
+                stream.getTracks().forEach(track => {
+                    track.stop();
+                });
+
+                video.srcObject = null;
 
                 overlay.remove();
 
-                resolve(result);
+                if (error) {
+                    reject(error);
+                } else {
+                    resolve(result);
+                }
             }
 
             cancelButton.addEventListener("click", () => {
                 finish(null);
             });
 
-            confirmButton.addEventListener("click", () => {
-                const cropped = cropSelection();
+            // ==================================
+            // HARDWAROVÝ ZOOM
+            // ==================================
 
-                if (!cropped) {
-                    alert(
-                        "Rámeček musí obsahovat část fotografie."
+            const track = stream.getVideoTracks()[0];
+
+            if (
+                track &&
+                typeof track.getCapabilities === "function"
+            ) {
+
+                try {
+
+                    const capabilities = track.getCapabilities();
+
+                    if (capabilities.zoom) {
+
+                        const min = capabilities.zoom.min;
+                        const max = capabilities.zoom.max;
+                        const step = capabilities.zoom.step || 0.1;
+
+                        if (max > min) {
+
+                            const settings = track.getSettings();
+
+                            const initialZoom =
+                                settings.zoom || min;
+
+                            zoom.min = String(min);
+                            zoom.max = String(max);
+                            zoom.step = String(step);
+                            zoom.value = String(initialZoom);
+
+                            zoomValue.textContent =
+                                Number(initialZoom).toFixed(1) + "×";
+
+                            zoomWrapper.style.display = "flex";
+
+                            zoom.addEventListener("input", async () => {
+
+                                const value = Number(zoom.value);
+
+                                zoomValue.textContent =
+                                    value.toFixed(1) + "×";
+
+                                try {
+
+                                    await track.applyConstraints({
+                                        advanced: [{
+                                            zoom: value
+                                        }]
+                                    });
+
+                                } catch (error) {
+
+                                    console.warn(
+                                        "Zoom není dostupný:",
+                                        error
+                                    );
+
+                                }
+
+                            });
+
+                        }
+
+                    }
+
+                } catch (error) {
+
+                    console.warn(
+                        "Nelze zjistit možnosti zoomu:",
+                        error
                     );
+
+                }
+
+            }
+
+            // ==================================
+            // VYFOTOGRAFOVÁNÍ VÝŘEZU
+            // ==================================
+
+            captureButton.addEventListener("click", () => {
+
+                if (
+                    !video.videoWidth ||
+                    !video.videoHeight
+                ) {
+                    alert("Fotoaparát ještě není připraven.");
                     return;
                 }
 
-                finish(cropped);
+                try {
+
+                    const videoRect =
+                        video.getBoundingClientRect();
+
+                    const frameRect =
+                        frame.getBoundingClientRect();
+
+                    const sourceWidth = video.videoWidth;
+                    const sourceHeight = video.videoHeight;
+
+                    // Video používá object-fit: contain.
+                    // Spočítáme skutečnou zobrazenou oblast.
+
+                    const displayScale = Math.min(
+                        videoRect.width / sourceWidth,
+                        videoRect.height / sourceHeight
+                    );
+
+                    const displayedWidth =
+                        sourceWidth * displayScale;
+
+                    const displayedHeight =
+                        sourceHeight * displayScale;
+
+                    const displayX =
+                        videoRect.left +
+                        (videoRect.width - displayedWidth) / 2;
+
+                    const displayY =
+                        videoRect.top +
+                        (videoRect.height - displayedHeight) / 2;
+
+                    // Převod souřadnic rámečku na snímek.
+
+                    const left = Math.max(
+                        frameRect.left,
+                        displayX
+                    );
+
+                    const top = Math.max(
+                        frameRect.top,
+                        displayY
+                    );
+
+                    const right = Math.min(
+                        frameRect.right,
+                        displayX + displayedWidth
+                    );
+
+                    const bottom = Math.min(
+                        frameRect.bottom,
+                        displayY + displayedHeight
+                    );
+
+                    if (right <= left || bottom <= top) {
+
+                        alert(
+                            "Rámeček není uvnitř obrazu fotoaparátu."
+                        );
+
+                        return;
+                    }
+
+                    const sx =
+                        (left - displayX) / displayScale;
+
+                    const sy =
+                        (top - displayY) / displayScale;
+
+                    const sw =
+                        (right - left) / displayScale;
+
+                    const sh =
+                        (bottom - top) / displayScale;
+
+                    const canvas =
+                        document.createElement("canvas");
+
+                    canvas.width = Math.max(
+                        1,
+                        Math.round(sw)
+                    );
+
+                    canvas.height = Math.max(
+                        1,
+                        Math.round(sh)
+                    );
+
+                    const context = canvas.getContext("2d");
+
+                    if (!context) {
+                        throw new Error(
+                            "Nelze vytvořit výřez fotografie."
+                        );
+                    }
+
+                    context.drawImage(
+                        video,
+                        sx,
+                        sy,
+                        sw,
+                        sh,
+                        0,
+                        0,
+                        canvas.width,
+                        canvas.height
+                    );
+
+                    finish(canvas);
+
+                } catch (error) {
+
+                    finish(null, error);
+
+                }
+
             });
 
-            window.addEventListener("resize", resizeCanvas);
+            // ==================================
+            // SPUŠTĚNÍ NÁHLEDU
+            // ==================================
+
+            video.play().catch(error => {
+                finish(null, error);
+            });
+
+        });
+    }
+
+    // ==========================================
+    // ZÁLOŽNÍ VÝBĚR FOTOGRAFIE
+    // ==========================================
+
+    function selectPhoto() {
+
+        return new Promise(resolve => {
+
+            const picker = document.createElement("input");
+
+            picker.type = "file";
+            picker.accept = "image/*";
+
+            picker.style.display = "none";
+
+            document.body.appendChild(picker);
+
+            let finished = false;
+
+            function finish(result) {
+
+                if (finished) {
+                    return;
+                }
+
+                finished = true;
+
+                window.removeEventListener(
+                    "focus",
+                    checkCancellation
+                );
+
+                picker.remove();
+
+                resolve(result);
+            }
+
+            function checkCancellation() {
+
+                setTimeout(() => {
+
+                    if (
+                        !finished &&
+                        (!picker.files || !picker.files.length)
+                    ) {
+                        finish(null);
+                    }
+
+                }, 1000);
+            }
+
+            picker.addEventListener("change", () => {
+
+                const file =
+                    picker.files && picker.files[0];
+
+                finish(file || null);
+
+            });
+
+            picker.addEventListener("cancel", () => {
+                finish(null);
+            });
+
+            window.addEventListener(
+                "focus",
+                checkCancellation
+            );
+
+            picker.click();
+
+        });
+    }
+
+    function loadPhoto(file) {
+
+        return new Promise((resolve, reject) => {
+
+            const url = URL.createObjectURL(file);
+
+            const image = new Image();
+
+            image.onload = () => {
+
+                URL.revokeObjectURL(url);
+
+                const canvas =
+                    document.createElement("canvas");
+
+                canvas.width = image.naturalWidth;
+                canvas.height = image.naturalHeight;
+
+                const context = canvas.getContext("2d");
+
+                if (!context) {
+                    reject(new Error("Nelze otevřít fotografii."));
+                    return;
+                }
+
+                context.drawImage(image, 0, 0);
+
+                resolve(canvas);
+            };
+
+            image.onerror = () => {
+
+                URL.revokeObjectURL(url);
+
+                reject(new Error("Fotografii nelze načíst."));
+            };
+
+            image.src = url;
+
         });
     }
 
@@ -555,6 +940,7 @@
     // ==========================================
 
     function initScanner(buttonId, inputId) {
+
         const button = document.getElementById(buttonId);
         const input = document.getElementById(inputId);
 
@@ -562,173 +948,132 @@
             return;
         }
 
-        const picker = document.createElement("input");
+        button.addEventListener("click", async () => {
 
-        picker.type = "file";
-        picker.accept = "image/*";
-        picker.setAttribute("capture", "environment");
-
-        picker.setAttribute(
-            "aria-label",
-            "Vybrat fotografii sériového čísla"
-        );
-
-        picker.hidden = true;
-
-        document.body.appendChild(picker);
-
-        button.addEventListener("click", () => {
-            if (button.disabled) {
+            if (button.disabled || scannerActive) {
                 return;
             }
 
-            picker.value = "";
-            picker.click();
-        });
-
-        picker.addEventListener("change", async () => {
-            const file = picker.files && picker.files[0];
-
-            if (!file) {
-                return;
-            }
-
-            if (!file.type.startsWith("image/")) {
-                alert("Vyber prosím fotografii.");
-                picker.value = "";
-                return;
-            }
+            scannerActive = true;
 
             const previousTitle = button.title;
 
-            let status = null;
-
             button.disabled = true;
-            button.title = "Rozpoznávám sériové číslo...";
+
+            button.title = "Skener sériového čísla";
+
             button.setAttribute("aria-busy", "true");
 
             try {
-                // Načtení fotografie
-                const image = await loadImage(file);
 
-                // Výběr oblasti
-                const cropped = await selectImageArea(image);
+                let image = null;
 
-                if (!cropped) {
-                    return;
-                }
+                try {
 
-                status = createStatus();
+                    image = await openCamera();
 
-                // Načtení OCR
-                const worker = await getWorker();
+                } catch (cameraError) {
 
-                status.textContent =
-                    "Rozpoznávám sériové číslo...";
-
-                // OCR pouze z výřezu
-                const result = await worker.recognize(cropped);
-
-                const rawText = (
-                    (result && result.data && result.data.text) || ""
-                ).trim();
-
-                status.remove();
-                status = null;
-
-                if (!rawText) {
-                    alert(
-                        "Ve vybrané oblasti nebyl rozpoznán text. " +
-                        "Zkus přesnější výběr."
+                    console.warn(
+                        "Fotoaparát není dostupný:",
+                        cameraError
                     );
+
+                    const usePhoto = window.confirm(
+                        "Nepodařilo se otevřít fotoaparát. " +
+                        "Chceš vybrat fotografii ze zařízení?"
+                    );
+
+                    if (!usePhoto) {
+                        return;
+                    }
+
+                    const file = await selectPhoto();
+
+                    if (!file) {
+                        return;
+                    }
+
+                    if (!file.type.startsWith("image/")) {
+
+                        alert("Vyber prosím obrázek.");
+
+                        return;
+                    }
+
+                    image = await loadPhoto(file);
+
+                }
+
+                if (!image) {
                     return;
                 }
 
-                const suggestion = cleanSerial(rawText);
-
-                // Ruční kontrola
-                const confirmed = window.prompt(
-                    "Zkontroluj sériové číslo a případně ho oprav:",
-                    suggestion
-                );
-
-                if (confirmed === null) {
-                    return;
-                }
-
-                const serial = confirmed.trim();
-
-                if (!serial) {
-                    return;
-                }
-
-                // Vložení výsledku
-                input.value = serial;
-
-                input.dispatchEvent(
-                    new Event("input", { bubbles: true })
-                );
-
-                input.dispatchEvent(
-                    new Event("change", { bubbles: true })
-                );
-
-                input.focus();
+                await recognizeSerial(image, input);
 
             } catch (error) {
+
                 console.error(
-                    "Chyba rozpoznávání sériového čísla:",
+                    "Chyba skeneru sériového čísla:",
                     error
                 );
 
-                if (status) {
-                    status.remove();
-                    status = null;
-                }
-
                 alert(
                     "Rozpoznávání se nepodařilo. " +
-                    "Zkus to prosím znovu."
+                    "Zkontroluj oprávnění fotoaparátu " +
+                    "a zkus to znovu."
                 );
 
             } finally {
+
                 button.disabled = false;
+
                 button.title = previousTitle;
+
                 button.removeAttribute("aria-busy");
 
-                if (status) {
-                    status.remove();
-                }
+                scannerActive = false;
 
-                picker.value = "";
             }
+
         });
+
     }
 
     // ==========================================
-    // SPUŠTĚNÍ
+    // SPUŠTĚNÍ NA OBOU STRÁNKÁCH
     // ==========================================
 
     function init() {
+
+        // Detail existujícího majetku
+
         initScanner(
             "scan-serial",
             "edit-serial"
         );
 
+        // Přidání nového majetku
+
         initScanner(
             "add-serial-camera",
             "asset-serial"
         );
+
     }
 
     if (document.readyState === "loading") {
+
         document.addEventListener(
             "DOMContentLoaded",
             init,
             { once: true }
         );
+
     } else {
+
         init();
+
     }
 
 })();
