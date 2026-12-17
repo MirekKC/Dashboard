@@ -276,7 +276,7 @@
             // Umožňuje také dvouřádkové sériové číslo.
 
             await worker.setParameters({
-                tessedit_pageseg_mode: "6"
+                tessedit_pageseg_mode: "7"
             });
 
             const result = await worker.recognize(prepared);
@@ -457,7 +457,7 @@
                 left: "5%",
                 top: "35%",
                 width: "90%",
-                height: "30%",
+                height: "20%",
                 border: "3px solid #4caf50",
                 borderRadius: "8px",
                 boxSizing: "border-box",
