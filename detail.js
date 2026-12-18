@@ -41,6 +41,11 @@ if(item){
         item.photos = [];
     }
 
+    // Historie oprav a servisu
+    if(!Array.isArray(item.serviceHistory)){
+        item.serviceHistory = [];
+    }
+
 }
 
 // ======================================================

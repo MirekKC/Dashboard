@@ -471,6 +471,67 @@
 
 </div>
 
+<!-- FORMULÁŘ HISTORIE OPRAV A SERVISU -->
+
+<div id="service-modal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <h2>Přidat servisní záznam</h2>
+
+        <label for="service-date">Datum opravy *</label>
+        <input type="date" id="service-date" required>
+
+        <label for="service-type">Typ události</label>
+        <select id="service-type">
+            <option value="Oprava">Oprava</option>
+            <option value="Servis">Servis</option>
+            <option value="Údržba">Údržba</option>
+        </select>
+
+        <label for="service-description">Popis *</label>
+        <input
+            type="text"
+            id="service-description"
+            placeholder="Např. výměna displeje"
+            required>
+
+        <label for="service-price">Cena opravy (Kč)</label>
+        <input
+            type="number"
+            id="service-price"
+            min="0"
+            step="0.01"
+            placeholder="0">
+
+        <label for="service-company">Servisní firma</label>
+        <input
+            type="text"
+            id="service-company"
+            placeholder="Např. autorizovaný servis">
+
+        <label for="service-note">Poznámka</label>
+        <textarea
+            id="service-note"
+            rows="3"
+            placeholder="Další informace o opravě"></textarea>
+
+        <div class="modal-buttons">
+
+            <button type="button" id="cancel-service">
+                Zrušit
+            </button>
+
+            <button type="button" id="save-service">
+                Uložit záznam
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
 <div
     id="photo-modal"
     class="modal hidden">
