@@ -1046,6 +1046,71 @@ tr:hover{
 .photo-wrapper{
     position:relative;
 }
+
+/* =========================================
+   DETAIL - OPRAVA ZOBRAZENÍ FOTOGRAFIÍ
+   ========================================= */
+
+/* Dokumenty a fotografie */
+#documents-panel{
+    min-width:0;
+    overflow:hidden;
+}
+
+/* Rozložení pøíloh */
+#documents-panel .attachments-layout{
+    display:grid;
+    grid-template-columns:
+        minmax(0,1fr)
+        minmax(0,1fr);
+    gap:12px;
+    width:100%;
+    min-width:0;
+}
+
+/* Sloupce */
+#documents-column,
+#photos-column{
+    min-width:0;
+}
+
+/* Møížka fotografií */
+#photos-column{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    align-content:start;
+}
+
+/* Obal fotografie */
+#photos-column .photo-wrapper{
+    position:relative;
+    min-width:0;
+}
+
+/* Náhled fotografie */
+#photos-column .photo-thumb{
+    width:100%;
+    aspect-ratio:1;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+/* Samotný obrázek */
+#photos-column .photo-thumb img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    max-width:100%;
+}
+
+/* Dlouhé názvy dokumentù */
+#documents-column .document-item{
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
 /* Koš v rohu fotky */
 .delete-photo{
     position:absolute;
