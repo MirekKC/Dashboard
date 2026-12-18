@@ -866,7 +866,10 @@ tr:hover{
 .mobile-events{
     display:none;
 }
-
+/* =========================================
+   HISTORIE OPRAV A SERVISU
+   ========================================= */
+   
 /* Detail.html - rozložení tøí panelù */
 
 .detail-layout{
@@ -885,6 +888,30 @@ tr:hover{
 /* Formuláø úpravy majetku */
 .detail-layout > #edit-view:not(.hidden){
     grid-column:1 / -1;
+}
+/* Vystøedìní prázdného seznamu */
+#service-list{
+    text-align:center;
+}
+
+.service-empty{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
+    margin:12px 0 20px;
+}
+
+/* Zvýraznìní celkových nákladù */
+#service-total{
+    text-align:center;
+    background:rgba(59,130,246,0.10);
+    border:1px solid rgba(59,130,246,0.25);
+    border-radius:12px;
+    padding:14px 12px;
+    margin-top:16px;
+    color:var(--primary);
+    font-size:15px;
+    font-weight:700;
 }
 
 /* Menší obrazovky a tablety */
