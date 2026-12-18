@@ -891,3 +891,257 @@ function createAutoBackup(reason){
     );
 
 }
+
+// ======================================================
+// HISTORIE OPRAV A SERVISU
+// ======================================================
+
+const addServiceButton =
+    document.getElementById("add-service");
+
+const serviceModal =
+    document.getElementById("service-modal");
+
+const cancelServiceButton =
+    document.getElementById("cancel-service");
+
+const saveServiceButton =
+    document.getElementById("save-service");
+
+const serviceList =
+    document.getElementById("service-list");
+
+const serviceTotal =
+    document.getElementById("service-total");
+
+// ======================================================
+// OTEVŘENÍ FORMULÁŘE
+// ======================================================
+
+if(addServiceButton && serviceModal){
+
+    addServiceButton.addEventListener("click", function(){
+
+        // Vyčištění formuláře
+        document.getElementById("service-date").value =
+            new Date().toLocaleDateString("en-CA");
+
+        document.getElementById("service-type").value = "Oprava";
+        document.getElementById("service-description").value = "";
+        document.getElementById("service-price").value = "";
+        document.getElementById("service-company").value = "";
+        document.getElementById("service-note").value = "";
+
+        serviceModal.classList.remove("hidden");
+
+    });
+
+}
+
+// ======================================================
+// ZAVŘENÍ FORMULÁŘE
+// ======================================================
+
+if(cancelServiceButton){
+
+    cancelServiceButton.addEventListener("click", function(){
+
+        serviceModal.classList.add("hidden");
+
+    });
+
+}
+
+// ======================================================
+// ULOŽENÍ SERVISNÍHO ZÁZNAMU
+// ======================================================
+
+if(saveServiceButton && item){
+
+    saveServiceButton.addEventListener("click", function(){
+
+        const date =
+            document.getElementById("service-date").value;
+
+        const type =
+            document.getElementById("service-type").value;
+
+        const description =
+            document.getElementById("service-description").value.trim();
+
+        const priceInput =
+            document.getElementById("service-price").value;
+
+        const company =
+            document.getElementById("service-company").value.trim();
+
+        const note =
+            document.getElementById("service-note").value.trim();
+
+        // Kontrola povinných polí
+        if(!date || !description){
+
+            alert("Vyplň datum a popis opravy.");
+            return;
+
+        }
+
+        const price =
+            priceInput === "" ? 0 : Number(priceInput);
+
+        if(!Number.isFinite(price) || price < 0){
+
+            alert("Zadej platnou cenu opravy.");
+            return;
+
+        }
+
+        const serviceRecord = {
+
+            id: Date.now(),
+
+            date: date,
+
+            type: type,
+
+            description: description,
+
+            price: price,
+
+            company: company,
+
+            note: note
+
+        };
+
+        // Uložení ke konkrétní položce
+        item.serviceHistory.push(serviceRecord);
+
+        try{
+
+            localStorage.setItem(
+                "assets",
+                JSON.stringify(assets)
+            );
+
+        }catch(error){
+
+            item.serviceHistory.pop();
+
+            console.error("Chyba ukládání servisu:", error);
+
+            alert(
+                "Servisní záznam se nepodařilo uložit. " +
+                "Zkontroluj dostupné místo v úložišti."
+            );
+
+            return;
+        }
+
+        serviceModal.classList.add("hidden");
+
+        vykresliServisniHistorii();
+
+    });
+
+}
+
+// ======================================================
+// VYKRESLENÍ HISTORIE
+// ======================================================
+
+function vykresliServisniHistorii(){
+
+    if(!item || !serviceList || !serviceTotal){
+        return;
+    }
+
+    serviceList.innerHTML = "";
+
+    const history = item.serviceHistory || [];
+
+    if(history.length === 0){
+
+        const empty = document.createElement("p");
+
+        empty.className = "service-empty";
+
+        empty.textContent =
+            "Zatím nejsou evidovány žádné opravy ani servisní zásahy.";
+
+        serviceList.appendChild(empty);
+
+    }
+
+    const sortedHistory = [...history].sort(
+        (a, b) => b.date.localeCompare(a.date)
+    );
+
+    sortedHistory.forEach(record => {
+
+        const card = document.createElement("div");
+
+        card.className = "service-record";
+
+        const title = document.createElement("strong");
+        title.textContent = record.description;
+
+        const details = document.createElement("p");
+
+        const formattedDate =
+            new Date(record.date + "T12:00:00")
+                .toLocaleDateString("cs-CZ");
+
+        details.textContent =
+            formattedDate + " | " + record.type;
+
+        const price = document.createElement("p");
+
+        price.textContent =
+            Number(record.price).toLocaleString("cs-CZ") + " Kč";
+
+        card.appendChild(title);
+        card.appendChild(details);
+        card.appendChild(price);
+
+        if(record.company){
+
+            const company = document.createElement("p");
+
+            company.textContent = record.company;
+
+            card.appendChild(company);
+
+        }
+
+        if(record.note){
+
+            const note = document.createElement("p");
+
+            note.textContent = record.note;
+
+            card.appendChild(note);
+
+        }
+
+        serviceList.appendChild(card);
+
+    });
+
+    // Celkové náklady
+    const total = history.reduce(
+        (sum, record) => sum + (Number(record.price) || 0),
+        0
+    );
+
+    serviceTotal.textContent =
+        "Celkové náklady na opravy: " +
+        total.toLocaleString("cs-CZ") +
+        " Kč";
+
+}
+
+// První vykreslení po načtení stránky
+if(item){
+    vykresliServisniHistorii();
+}
