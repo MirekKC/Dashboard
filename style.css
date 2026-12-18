@@ -914,51 +914,6 @@ tr:hover{
     font-weight:700;
 }
 
-/* Jednotlivé servisní záznamy */
-
-.service-record{
-    background*rgba(15,23,42,0.45);
-    border:1p* solid var(--border);
-    border-r*dius:10px;
-    padding:14px;
-    m*rgin-bottom:12px;
-    text-align:l*ft;
-}
-
-.service-record strong{
-   *display:block;
-    color:var(--tex*);
-    margin-bottom:8px;
-}
-
-.serv*ce-record p{
-    color:var(--muted*;
-    font-size:13px;
-    line-hei*ht:1.6;
-    margin-top:4px;
-}
-
-#se*vice-modal textarea{
-    width:100*;
-    min-height:90px;
-    padding*12px;
-    border:1px solid var(--b*rder);
-    border-radius:10px;
-   *background:#202b44;
-    color:whit*;
-    font-family:inherit;
-    res*ze:vertical;
-}
-
-#save-service{
-   *background:var(--primary);
-    col*r:white;
-}
-
-#cancel-service{
-    b*ckground:#374151;
-    color:white;*}
-
 /* Menší obrazovky a tablety */
 @media (min-width:901px) and (max-width:1400px){
 
@@ -1542,3 +1497,48 @@ tr:hover{
         min-width:0;
 }
 }
+
+/* Jednotlivé servisní záznamy */
+
+.service-record{
+    background*rgba(15,23,42,0.45);
+    border:1p* solid var(--border);
+    border-r*dius:10px;
+    padding:14px;
+    m*rgin-bottom:12px;
+    text-align:l*ft;
+}
+
+.service-record strong{
+   *display:block;
+    color:var(--tex*);
+    margin-bottom:8px;
+}
+
+.serv*ce-record p{
+    color:var(--muted*;
+    font-size:13px;
+    line-hei*ht:1.6;
+    margin-top:4px;
+}
+
+#se*vice-modal textarea{
+    width:100*;
+    min-height:90px;
+    padding*12px;
+    border:1px solid var(--b*rder);
+    border-radius:10px;
+   *background:#202b44;
+    color:whit*;
+    font-family:inherit;
+    res*ze:vertical;
+}
+
+#save-service{
+   *background:var(--primary);
+    col*r:white;
+}
+
+#cancel-service{
+    b*ckground:#374151;
+    color:white;*}
