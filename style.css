@@ -867,11 +867,36 @@ tr:hover{
     display:none;
 }
 
-/* Detail.html - Wrapper (rozdìlovník info vs. dokumenty) */
+/* Detail.html - rozložení tøí panelù */
+
 .detail-layout{
     display:grid;
-    grid-template-columns:62% 32%;
-    gap:30px;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:24px;
+    align-items:start;
+}
+
+/* Panely detailu vyplòují svùj sloupec */
+.detail-layout > .panel{
+    width:100%;
+    min-width:0;
+}
+
+/* Formuláø úpravy majetku */
+.detail-layout > #edit-view:not(.hidden){
+    grid-column:1 / -1;
+}
+
+/* Menší obrazovky a tablety */
+@media (min-width:901px) and (max-width:1400px){
+
+    .detail-layout{
+        grid-template-columns:1fr 1fr;
+    }
+
+    #service-panel{
+        grid-column:1 / -1;
+    }
 }
 
 /* Detail.html - dokumenty vs. fotky */
@@ -1329,6 +1354,10 @@ tr:hover{
   .detail-layout{
     grid-template-columns:1fr;
   }
+  
+  #service-panel{
+    grid-column:auto;
+}
 
   /* Detail položky - kompaktní formuláø */
   #edit-view .edit-row{
