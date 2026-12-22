@@ -1011,26 +1011,61 @@ if(saveServiceButton && item){
 
         }
 
-        const serviceRecord = {
+// ======================================================
+// ROZLIŠENÍ PŘIDÁNÍ A ÚPRAVY ZÁZNAMU
+// ======================================================
 
-            id: Date.now(),
+// Připravíme aktualizovaný seznam bez změny původních dat
+const updatedHistory = [...item.serviceHistory];
 
-            date: date,
+if(editingServiceId !== null){
 
-            type: type,
+    // ÚPRAVA EXISTUJÍCÍHO ZÁZNAMU
 
-            description: description,
+    const recordIndex = updatedHistory.findIndex(
+        record => record.id === editingServiceId
+    );
 
-            price: price,
+    if(recordIndex === -1){
 
-            company: company,
+        alert("Upravovaný servisní záznam nebyl nalezen.");
+        return;
 
-            note: note
+    }
 
-        };
+    updatedHistory[recordIndex] = {
+        ...updatedHistory[recordIndex],
+        date,
+        type,
+        description,
+        price,
+        company,
+        note
+    };
 
-        // Uložení ke konkrétní položce
-        item.serviceHistory.push(serviceRecord);
+}else{
+
+    // PŘIDÁNÍ NOVÉHO ZÁZNAMU
+
+    updatedHistory.push({
+
+        id: Date.now(),
+
+        date,
+        type,
+        description,
+        price,
+        company,
+        note
+
+    });
+
+}
+
+// Uložíme nový seznam do položky
+const previousHistory = item.serviceHistory;
+
+item.serviceHistory = updatedHistory;
 
         try{
 
@@ -1041,7 +1076,7 @@ if(saveServiceButton && item){
 
         }catch(error){
 
-            item.serviceHistory.pop();
+            item.serviceHistory = previousHistory;
 
             console.error("Chyba ukládání servisu:", error);
 
@@ -1054,7 +1089,7 @@ if(saveServiceButton && item){
         }
 
         serviceModal.classList.add("hidden");
-
+        editingServiceId = null;
         vykresliServisniHistorii();
 
     });
