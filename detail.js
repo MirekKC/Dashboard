@@ -41,7 +41,10 @@ if(item){
         item.photos = [];
     }
 
-    // Historie oprav a servisu
+// ======================================================
+// Historie oprav a servisu
+// ======================================================
+
     if(!Array.isArray(item.serviceHistory)){
         item.serviceHistory = [];
     }
@@ -1222,42 +1225,3 @@ function upravServisniZaznam(recordId){
     serviceModal.classList.remove("hidden");
 }
 
-/* =========================================
-   HISTORIE OPRAV - IKONA ÚPRAVY
-   ========================================= */
-
-/* Servisní karta */
-#service-list .service-record{
-    position:relative;
-    padding:18px 45px 18px 18px;
-}
-
-/* Tlačítko úpravy */
-.service-edit-button{
-    position:absolute;
-    top:12px;
-    right:12px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    width:30px;
-    height:30px;
-
-    background:transparent;
-    border:none;
-    border-radius:8px;
-
-    color:var(--primary);
-    font-size:22px;
-
-    cursor:pointer;
-    transition:.2s;
-}
-
-/* Zvýraznění při najetí */
-.service-edit-button:hover{
-    background:rgba(59,130,246,0.15);
-    color:white;
-}
