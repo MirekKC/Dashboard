@@ -1497,68 +1497,29 @@ tr:hover{
         min-width:0;
 }
 }
+/* =========================================
+   HISTORIE OPRAV A SERVISU
+   ========================================= */
 
-/* Jednotlivé servisní záznamy */
-
-.service-record{
-    background*rgba(15,23,42,0.45);
-    border:1p* solid var(--border);
-    border-r*dius:10px;
-    padding:14px;
-    m*rgin-bottom:12px;
-    text-align:l*ft;
-}
-
-.service-record strong{
-   *display:block;
-    color:var(--tex*);
-    margin-bottom:8px;
-}
-
-.serv*ce-record p{
-    color:var(--muted*;
-    font-size:13px;
-    line-hei*ht:1.6;
-    margin-top:4px;
-}
-
-#se*vice-modal textarea{
-    width:100*;
-    min-height:90px;
-    padding*12px;
-    border:1px solid var(--b*rder);
-    border-radius:10px;
-   *background:#202b44;
-    color:whit*;
-    font-family:inherit;
-    res*ze:vertical;
-}
-
-#save-service{
-   *background:var(--primary);
-    col*r:white;
-}
-
-#cancel-service{
-    b*ckground:#374151;
-    color:white;*}
-    
-/* Oddìlení záznamù */
+/* Seznam servisních záznamù */
 #service-list{
     display:flex;
     flex-direction:column;
     gap:12px;
+    text-align:center;
 }
 
+/* Jednotlivé servisní karty */
 #service-list .service-record{
     background:rgba(15,23,42,0.45);
     border:1px solid var(--border);
     border-radius:12px;
     padding:16px;
-    margin-bottom:0;
+    margin:0;
     text-align:center;
 }
 
+/* Název opravy */
 #service-list .service-record strong{
     display:block;
     color:var(--text);
@@ -1566,6 +1527,7 @@ tr:hover{
     margin-bottom:8px;
 }
 
+/* Podrobnosti opravy */
 #service-list .service-record p{
     color:var(--muted);
     font-size:13px;
@@ -1573,14 +1535,32 @@ tr:hover{
     margin-top:5px;
 }
 
-/* Zvýraznìní ceny opravy */
+/* Cena opravy */
 #service-list .service-record p:nth-of-type(2){
     color:var(--primary);
-    font-weight:700;
     font-size:15px;
+    font-weight:700;
 }
 
-/* Barevná tlaèítka */
+/* =========================================
+   FORMULÁØ SERVISU
+   ========================================= */
+
+/* Textové pole poznámky */
+#service-modal textarea{
+    width:100%;
+    min-height:90px;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:#202b44;
+    color:white;
+    font-family:inherit;
+    font-size:14px;
+    resize:vertical;
+}
+
+/* Tlaèítka formuláøe */
 #service-modal .modal-buttons button{
     min-width:130px;
     padding:12px 20px;
@@ -1594,21 +1574,21 @@ tr:hover{
 }
 
 /* Zrušit */
-#cancel-service{
+#service-modal #cancel-service{
     background:var(--danger);
     color:white;
 }
 
-#cancel-service:hover{
+#service-modal #cancel-service:hover{
     background:#dc2626;
 }
 
-/* Uložit */
-#save-service{
+/* Uložit záznam */
+#service-modal #save-service{
     background:var(--primary);
     color:white;
 }
 
-#save-service:hover{
+#service-modal #save-service:hover{
     background:#2563eb;
 }
