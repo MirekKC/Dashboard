@@ -896,6 +896,11 @@ function createAutoBackup(reason){
 // HISTORIE OPRAV A SERVISU
 // ======================================================
 
+// ID právě upravovaného servisního záznamu.
+// null znamená přidání nového záznamu.
+
+let editingServiceId = null;
+
 const addServiceButton =
     document.getElementById("add-service");
 
@@ -921,6 +926,13 @@ const serviceTotal =
 if(addServiceButton && serviceModal){
 
     addServiceButton.addEventListener("click", function(){
+        editingServiceId = null;
+
+        document.querySelector(
+            "#service-modal h2"
+        ).textContent = "Přidat servisní záznam";
+
+        saveServiceButton.textContent = "Uložit záznam";
 
         // Vyčištění formuláře
         document.getElementById("service-date").value =
@@ -1124,6 +1136,18 @@ function vykresliServisniHistorii(){
 
         }
 
+// Tlačítko pro úpravu záznamu
+    const editRecordButton = document.createElement("button");
+    
+    editRecordButton.type = "button";
+    editRecordButton.className = "service-edit-button";
+    editRecordButton.textContent = "✏️ Upravit";
+
+    editRecordButton.addEventListener("click", function(){
+        upravServisniZaznam(record.id);
+});
+
+    card.appendChild(editRecordButton);
         serviceList.appendChild(card);
 
     });
@@ -1144,4 +1168,51 @@ function vykresliServisniHistorii(){
 // První vykreslení po načtení stránky
 if(item){
     vykresliServisniHistorii();
+}
+
+// ======================================================
+// ÚPRAVA SERVISNÍHO ZÁZNAMU
+// ======================================================
+
+function upravServisniZaznam(recordId){
+
+    if(!item){
+        return;
+    }
+
+    const record = item.serviceHistory.find(
+        entry => entry.id === recordId
+    );
+
+    if(!record){
+        return;
+    }
+
+    editingServiceId = recordId;
+
+    document.querySelector(
+        "#service-modal h2"
+    ).textContent = "Upravit servisní záznam";
+
+    document.getElementById("service-date").value =
+        record.date || "";
+
+    document.getElementById("service-type").value =
+        record.type || "Oprava";
+
+    document.getElementById("service-description").value =
+        record.description || "";
+
+    document.getElementById("service-price").value =
+        record.price ?? "";
+
+    document.getElementById("service-company").value =
+        record.company || "";
+
+    document.getElementById("service-note").value =
+        record.note || "";
+
+    saveServiceButton.textContent = "Uložit změny";
+
+    serviceModal.classList.remove("hidden");
 }
