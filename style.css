@@ -1542,3 +1542,73 @@ tr:hover{
 #cancel-service{
     b*ckground:#374151;
     color:white;*}
+    
+/* Oddìlení záznamù */
+#service-list{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+#service-list .service-record{
+    background:rgba(15,23,42,0.45);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    margin-bottom:0;
+    text-align:center;
+}
+
+#service-list .service-record strong{
+    display:block;
+    color:var(--text);
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+#service-list .service-record p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+    margin-top:5px;
+}
+
+/* Zvýraznìní ceny opravy */
+#service-list .service-record p:nth-of-type(2){
+    color:var(--primary);
+    font-weight:700;
+    font-size:15px;
+}
+
+/* Barevná tlaèítka */
+#service-modal .modal-buttons button{
+    min-width:130px;
+    padding:12px 20px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s ease;
+}
+
+/* Zrušit */
+#cancel-service{
+    background:var(--danger);
+    color:white;
+}
+
+#cancel-service:hover{
+    background:#dc2626;
+}
+
+/* Uložit */
+#save-service{
+    background:var(--primary);
+    color:white;
+}
+
+#save-service:hover{
+    background:#2563eb;
+}
