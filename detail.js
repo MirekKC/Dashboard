@@ -1209,8 +1209,61 @@ function vykresliServisniHistorii(){
         upravServisniZaznam(record.id);
 });
 
-    card.appendChild(editRecordButton);
-        serviceList.appendChild(card);
+// Kontejner pro tlačítka
+    const serviceActions = document.createElement("div");
+
+    serviceActions.className = "service-actions";
+
+// Tlačítko smazání
+    const deleteRecordButton = document.createElement("button");
+
+    deleteRecordButton.type = "button";
+    deleteRecordButton.className = "service-delete-button";
+
+    deleteRecordButton.title = "Smazat servisní záznam";
+
+    deleteRecordButton.setAttribute(
+        "aria-label",
+        "Smazat servisní záznam"
+);
+
+// Ikona koše
+    deleteRecordButton.innerHTML = `
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14H6L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+            <path d="M9 6V4h6v2"></path>
+
+        </svg>
+`;
+
+// Kliknutí na koš
+    deleteRecordButton.addEventListener("click", function(){
+
+        smazServisniZaznam(record.id);
+
+});
+
+// Přidání obou tlačítek
+    serviceActions.appendChild(editRecordButton);
+    serviceActions.appendChild(deleteRecordButton);
+
+    card.appendChild(serviceActions);
+
+    serviceList.appendChild(card);
 
     });
 
@@ -1279,3 +1332,90 @@ function upravServisniZaznam(recordId){
     serviceModal.classList.remove("hidden");
 }
 
+// ======================================================
+// SMAZÁNÍ SERVISNÍHO ZÁZNAMU
+// ======================================================
+
+function smazServisniZaznam(recordId){
+
+    if(!item || !Array.isArray(item.serviceHistory)){
+        return;
+    }
+
+    const record = item.serviceHistory.find(
+        entry => entry.id === recordId
+    );
+
+    if(!record){
+        return;
+    }
+
+    const confirmed = window.confirm(
+        "Opravdu chceš smazat servisní záznam?\n\n" +
+        record.description + "\n" +
+        record.date + "\n\n" +
+        "Tuto akci nelze jednoduše vrátit zpět."
+    );
+
+    if(!confirmed){
+        return;
+    }
+
+    // Automatická záloha před smazáním
+    try{
+
+        createAutoBackup(
+            "Před smazáním servisního záznamu: " +
+            record.description
+        );
+
+    }catch(error){
+
+        console.error(
+            "Nepodařilo se vytvořit zálohu:",
+            error
+        );
+
+        alert(
+            "Nepodařilo se vytvořit bezpečnostní zálohu. " +
+            "Záznam nebyl smazán."
+        );
+
+        return;
+    }
+
+    const previousHistory = item.serviceHistory;
+
+    // Odstranění pouze vybraného záznamu
+    item.serviceHistory = previousHistory.filter(
+        entry => entry.id !== recordId
+    );
+
+    try{
+
+        localStorage.setItem(
+            "assets",
+            JSON.stringify(assets)
+        );
+
+    }catch(error){
+
+        item.serviceHistory = previousHistory;
+
+        console.error(
+            "Nepodařilo se smazat servisní záznam:",
+            error
+        );
+
+        alert(
+            "Smazání se nepodařilo. " +
+            "Původní záznam zůstal zachován."
+        );
+
+        return;
+    }
+
+    // Aktualizace seznamu a celkové částky
+    vykresliServisniHistorii();
+
+}

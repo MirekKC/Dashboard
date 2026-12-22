@@ -1632,3 +1632,63 @@ tr:hover{
     background:rgba(59,130,246,0.15);
     color:white;
 }
+
+/* =========================================
+   HISTORIE OPRAV - TLAÈÍTKA AKCÍ
+   ========================================= */
+
+/* Kontejner ikon */
+.service-actions{
+    position:absolute;
+    top:12px;
+    right:12px;
+
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+/* Spoleèný styl ikon */
+.service-actions button{
+    position:static;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    width:30px;
+    height:30px;
+
+    padding:0;
+    background:transparent;
+    border:none;
+    border-radius:8px;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+/* Úprava */
+.service-actions .service-edit-button{
+    color:var(--primary);
+}
+
+.service-actions .service-edit-button:hover{
+    background:rgba(59,130,246,0.15);
+    color:white;
+}
+
+/* Smazání */
+.service-actions .service-delete-button{
+    color:var(--danger);
+}
+
+.service-actions .service-delete-button:hover{
+    background:rgba(239,68,68,0.15);
+    color:white;
+}
+
+/* Prostor pro obì ikonky */
+#service-list .service-record{
+    padding:18px 82px 18px 18px;
+}
