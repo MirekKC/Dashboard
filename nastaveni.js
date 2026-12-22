@@ -319,15 +319,15 @@ if(confirmImport){
                     )
             );
 
-            importModal.classList.add(
-                "hidden"
-            );
+            importModal.classList.add("hidden");
 
-            alert(
-                "Import byl úspěšně dokončen."
-            );
+// Zpráva se zobrazí po obnovení stránky
+    sessionStorage.setItem(
+        "importSuccess",
+        "Import byl úspěšně dokončen."
+);
 
-            location.reload();
+location.reload();
 
         }
     );
@@ -534,3 +534,38 @@ aktualizujStatistiky();
 zobrazPosledniExport();
 
 zobrazPosledniImport();
+
+// ======================================================
+// OZNÁMENÍ O ÚSPĚŠNÉM IMPORTU
+// ======================================================
+
+function zobrazImportToast(message){
+
+    const toast = document.createElement("div");
+
+    toast.className = "import-success-toast";
+
+    toast.textContent = "✅ " + message;
+
+    toast.setAttribute("role", "status");
+
+    document.body.appendChild(toast);
+
+    setTimeout(function(){
+
+        toast.remove();
+
+    }, 4000);
+}
+
+// Zobrazení zprávy po obnovení stránky
+const importSuccess =
+    sessionStorage.getItem("importSuccess");
+
+if(importSuccess){
+
+    sessionStorage.removeItem("importSuccess");
+
+    zobrazImportToast(importSuccess);
+
+}
