@@ -1336,6 +1336,18 @@ function upravServisniZaznam(recordId){
 // SMAZÁNÍ SERVISNÍHO ZÁZNAMU
 // ======================================================
 
+let serviceRecordToDelete = null;
+
+const deleteServiceModal =
+    document.getElementById("delete-service-modal");
+
+const cancelDeleteService =
+    document.getElementById("cancel-delete-service");
+
+const confirmDeleteService =
+    document.getElementById("confirm-delete-service");
+
+// Otevření potvrzovacího okna
 function smazServisniZaznam(recordId){
 
     if(!item || !Array.isArray(item.serviceHistory)){
@@ -1346,76 +1358,96 @@ function smazServisniZaznam(recordId){
         entry => entry.id === recordId
     );
 
-    if(!record){
+    if(!record || !deleteServiceModal){
         return;
     }
 
-    const confirmed = window.confirm(
-        "Opravdu chceš smazat servisní záznam?\n\n" +
-        record.description + "\n" +
-        record.date + "\n\n" +
-        "Tuto akci nelze jednoduše vrátit zpět."
-    );
+    serviceRecordToDelete = recordId;
 
-    if(!confirmed){
-        return;
-    }
+    document.getElementById("delete-service-name").textContent =
+        record.description;
 
-    // Automatická záloha před smazáním
-    try{
+    document.getElementById("delete-service-date").textContent =
+        new Date(record.date + "T12:00:00")
+            .toLocaleDateString("cs-CZ");
 
-        createAutoBackup(
-            "Před smazáním servisního záznamu: " +
-            record.description
+    deleteServiceModal.classList.remove("hidden");
+}
+
+// Zrušení mazání
+if(cancelDeleteService){
+
+    cancelDeleteService.addEventListener("click", function(){
+
+        serviceRecordToDelete = null;
+        deleteServiceModal.classList.add("hidden");
+
+    });
+
+}
+
+// Potvrzení mazání
+if(confirmDeleteService){
+
+    confirmDeleteService.addEventListener("click", function(){
+
+        if(serviceRecordToDelete === null || !item){
+            return;
+        }
+
+        const record = item.serviceHistory.find(
+            entry => entry.id === serviceRecordToDelete
         );
 
-    }catch(error){
+        if(!record){
+            return;
+        }
 
-        console.error(
-            "Nepodařilo se vytvořit zálohu:",
-            error
+        // Záloha před smazáním
+        try{
+
+            createAutoBackup(
+                "Před smazáním servisního záznamu: " +
+                record.description
+            );
+
+        }catch(error){
+
+            console.error("Chyba zálohování:", error);
+
+            alert("Nepodařilo se vytvořit zálohu.");
+            return;
+        }
+
+        const previousHistory = item.serviceHistory;
+
+        item.serviceHistory = previousHistory.filter(
+            entry => entry.id !== serviceRecordToDelete
         );
 
-        alert(
-            "Nepodařilo se vytvořit bezpečnostní zálohu. " +
-            "Záznam nebyl smazán."
-        );
+        try{
 
-        return;
-    }
+            localStorage.setItem(
+                "assets",
+                JSON.stringify(assets)
+            );
 
-    const previousHistory = item.serviceHistory;
+        }catch(error){
 
-    // Odstranění pouze vybraného záznamu
-    item.serviceHistory = previousHistory.filter(
-        entry => entry.id !== recordId
-    );
+            item.serviceHistory = previousHistory;
 
-    try{
+            console.error("Chyba mazání servisu:", error);
 
-        localStorage.setItem(
-            "assets",
-            JSON.stringify(assets)
-        );
+            alert("Servisní záznam se nepodařilo smazat.");
+            return;
+        }
 
-    }catch(error){
+        serviceRecordToDelete = null;
 
-        item.serviceHistory = previousHistory;
+        deleteServiceModal.classList.add("hidden");
 
-        console.error(
-            "Nepodařilo se smazat servisní záznam:",
-            error
-        );
+        vykresliServisniHistorii();
 
-        alert(
-            "Smazání se nepodařilo. " +
-            "Původní záznam zůstal zachován."
-        );
-
-        return;
-    }
-
-    // Aktualizace seznamu a celkové částky
-    vykresliServisniHistorii();
+    });
 
 }

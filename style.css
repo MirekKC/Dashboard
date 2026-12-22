@@ -1692,3 +1692,25 @@ tr:hover{
 #service-list .service-record{
     padding:18px 82px 18px 18px;
 }
+
+/* =========================================
+   POTVRZENÍ SMAZÁNÍ SERVISU
+   ========================================= */
+
+#delete-service-modal .modal-content{
+    text-align:center;
+}
+
+#cancel-delete-service{
+    background:#374151;
+    color:white;
+}
+
+#confirm-delete-service{
+    background:var(--danger);
+    color:white;
+}
+
+#confirm-delete-service:hover{
+    background:#dc2626;
+}
